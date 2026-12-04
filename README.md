@@ -8,24 +8,39 @@ Chỉ dùng HTML, CSS và JavaScript thuần: không cần cài đặt hay build
 
 ```
 tiec-tat-nien-2026/
-├── index.html          Cấu trúc trang (chỉ HTML, có chú thích từng khối)
+├── index.html          THƯ MỜI gửi cho khách (cá nhân hóa bằng ?ten=...)
+├── trinh-chieu.html    TRÌNH CHIẾU tự chạy trên màn hình lớn tại buổi tiệc
+├── countdown.html      ĐẾM NGƯỢC (trang riêng)
+├── tao-link.html       Công cụ cho người tổ chức: tạo link + nội dung email từng khách
 ├── css/
 │   ├── base.css        Biến màu/font, reset, nút bấm, hiệu ứng hiện dần
 │   ├── envelope.css    Màn hình phong bì
 │   ├── sections.css    Hero, đếm ngược, thông tin, chương trình, ảnh, chân trang
 │   ├── rsvp.css        Form xác nhận và tường lời chúc
-│   └── player.css      Nút bật/tắt nhạc
+│   ├── player.css      Nút bật/tắt nhạc
+│   ├── personal.css    Lời chào đích danh trên thư mời
+│   ├── present.css     Giao diện trình chiếu toàn màn hình
+│   ├── countdown.css   Giao diện trang đếm ngược
+│   └── tool.css        Giao diện công cụ tạo link/email
 ├── js/
 │   ├── config.js       CẤU HÌNH: file duy nhất cần sửa để đổi nội dung
 │   ├── utils.js        Hàm tiện ích dùng chung
 │   ├── content.js      Đổ ngày giờ, địa điểm, chương trình, ảnh vào trang
-│   ├── countdown.js    Đồng hồ đếm ngược
+│   ├── countdown.js    Đồng hồ đếm ngược (dùng bởi countdown.html)
 │   ├── music.js        Nhạc nền tự tạo (Web Audio) + nút bật/tắt
 │   ├── envelope.js     Hoạt ảnh mở phong bì
 │   ├── reveal.js       Hiện dần các mục khi cuộn
 │   ├── data.js         Lớp lưu dữ liệu: local / supabase / claude
 │   ├── rsvp.js         Form + tường lời chúc trực tiếp
-│   └── main.js         Khởi động mọi thứ (nạp cuối cùng)
+│   ├── main.js         Khởi động mọi thứ của thư mời (nạp cuối cùng)
+│   ├── personalize.js  Đọc ?ten=, chào đích danh, điền sẵn tên vào form
+│   ├── present.js      Chạy trình chiếu (slide, phím tắt, QR, lời chúc trực tiếp)
+│   ├── countdown-page.js  Khởi động trang đếm ngược
+│   ├── sparkle.js      Hiệu ứng lấp lánh (canvas)
+│   ├── fullscreen.js   Bật/tắt toàn màn hình
+│   ├── email-template.js  Mẫu email (chữ thuần + HTML)
+│   ├── link-tool.js    Giao diện công cụ tạo link
+│   └── vendor/qrcode.js   Thư viện tạo mã QR (qrcode-generator 1.4.4, MIT, giữ nguyên)
 └── README.md
 ```
 
@@ -33,9 +48,57 @@ Thứ tự nạp file trong `index.html` là bắt buộc. Các file JS chia s�
 qua một đối tượng chung `TetApp`, nên không cần máy chủ và mở bằng cách bấm đúp
 `index.html` vẫn chạy.
 
+## Các trang của dự án
+
+| Trang | Dùng để | Ai mở |
+| ----- | ------- | ----- |
+| `index.html` | Thư mời đầy đủ: phong bì, nhạc, form xác nhận, lời chúc | Khách, qua link trong email |
+| `trinh-chieu.html` | Trình chiếu tự chạy tại buổi tiệc | Người tổ chức, nối máy chiếu/TV |
+| `countdown.html` | Đồng hồ đếm ngược đến giờ tiệc | Ai cũng mở được, hoặc chiếu trước giờ khai tiệc |
+| `tao-link.html` | Tạo link riêng và nội dung email cho từng khách | Chỉ người tổ chức |
+
+### Trình chiếu (`trinh-chieu.html`)
+
+5 slide tự chuyển và lặp vòng: Mở đầu, Chương trình (tự đánh dấu "Đang diễn ra" theo giờ),
+Ảnh, Lời chúc trực tiếp (kèm mã QR để khách quét mở thư mời), Kết.
+Khi có khách mới xác nhận, một thông báo nhỏ hiện ở góc.
+
+| Phím | Tác dụng |
+| ---- | -------- |
+| `→` `Space` `PageDown` / `←` `PageUp` | Slide sau / trước |
+| `Home` / `End` | Slide đầu / cuối |
+| `P` | Tạm dừng / chạy tiếp |
+| `F` | Toàn màn hình |
+
+Chạm vuốt trái/phải cũng chuyển slide. Có thể mở thẳng một slide: `trinh-chieu.html#wishes`
+(`#open`, `#program`, `#gallery`, `#wishes`, `#close`, hoặc `#1` đến `#5`).
+Thời gian mỗi slide chỉnh ở `presentation` trong `js/config.js` (đơn vị giây).
+Trang chỉ đọc dữ liệu, không ghi gì.
+
+**Quan trọng:** để lời chúc của khách hiện lên máy chiếu, phải đặt `provider: "supabase"`
+(xem phần Supabase bên dưới). Với `"local"`, trình chiếu chỉ thấy dữ liệu trên chính máy đó.
+
+**Mã QR** hiện khi đặt `publicUrl` trong `js/config.js` (địa chỉ thư mời trên mạng), hoặc khi
+trang được mở qua `http(s)`.
+
+### Gửi thư mời bằng email (`tao-link.html`)
+
+Email không chạy được JavaScript và thường chặn hoạt ảnh, nên cách làm là: gửi một lá thư ngắn,
+đẹp, có nút bấm; khách bấm nút để mở `index.html` (đã đưa lên mạng) với link riêng `?ten=Tên khách`.
+Thư mời sẽ chào đích danh và điền sẵn tên vào form.
+
+1. Đưa cả thư mục lên mạng (xem phần "Đưa lên mạng để gửi link").
+2. Mở `tao-link.html`, dán địa chỉ web của thư mời.
+3. Dán danh sách khách, mỗi dòng `Tên, email`.
+4. Mỗi khách: **Soạn thư** (mở ứng dụng mail), **Sao chép thư HTML** (dán vào Gmail/Outlook),
+   **Sao chép link**; hoặc **Tải bảng CSV** để trộn thư hàng loạt.
+
+Danh sách khách chỉ xử lý trên máy bạn, không gửi đi đâu. Tên trong link chỉ để chào, không phải
+bảo mật: ai có link đều mở được.
+
 ## Chạy thử
 
-Bấm đúp `index.html`. Mặc định `provider` là `"local"`: lời chúc chỉ lưu trong
+Bấm đúp `index.html` (hoặc các trang khác). Mặc định `provider` là `"local"`: lời chúc chỉ lưu trong
 trình duyệt của máy bạn để xem thử, chưa đồng bộ giữa các thiết bị.
 
 ## Đổi nội dung
@@ -50,6 +113,9 @@ Mở `js/config.js` và sửa:
 | Trang phục                              | `dress`, `dressSub`                             |
 | Chương trình                            | `program`                                       |
 | Ảnh năm qua                             | `gallery`, điền `src: "images/anh1.jpg"`        |
+| Logo và tên đơn vị (email, trình chiếu) | `brand.logo`, `brand.name`                      |
+| Địa chỉ thư mời trên mạng (cho mã QR)   | `publicUrl`                                     |
+| Thời gian mỗi slide trình chiếu (giây)  | `presentation`                                  |
 
 Muốn dùng ảnh thật: tạo thư mục `images/`, bỏ ảnh vào, rồi điền đường dẫn vào `src`.
 Đổi màu cả trang: sửa các biến ở đầu `css/base.css`.
@@ -121,3 +187,8 @@ hoặc dùng Vercel, GitHub Pages, Cloudflare Pages. Không cần lệnh build.
   hiệu ứng được rút gọn.
 - **Chế độ `claude`:** chỉ dùng khi dán các file vào một Claude Artifact. Người xem
   cần đăng nhập Claude và có quyền ghi.
+- **Sửa lỗi nhạc nền:** bản đầu của `js/music.js` đưa tên nốt ("D3") thay vì tần số cho hợp âm nền
+  nên trình duyệt báo lỗi và nhạc không phát tiếng. Đã sửa trong `schedule()`.
+- **Mã QR:** `js/vendor/qrcode.js` là thư viện `qrcode-generator` 1.4.4 (MIT), giữ nguyên, chạy offline.
+- **Email:** dùng bảng và style viết thẳng vào thẻ để Gmail/Outlook hiển thị đúng; logo chỉ chèn khi
+  địa chỉ thư mời là `http(s)`. File CSV có chống chèn công thức (Excel).

@@ -1,0 +1,201 @@
+<!doctype html>
+<!--
+  =====================================================================
+  TRANG TRÌNH CHIẾU TẠI BUỔI TIỆC (trinh-chieu.html)
+  =====================================================================
+  Bộ slide toàn màn hình, tự chạy, dùng để chiếu lên màn hình lớn/máy chiếu
+  ngay trong buổi tiệc. Gồm 5 slide, lặp vòng liên tục:
+    1. Mở đầu      : logo, tên đơn vị, "Tiệc Tất Niên 2026", ngày giờ, địa điểm
+    2. Chương trình: danh sách các phần, tự đánh dấu phần "Đang diễn ra"
+    3. Nhìn lại một năm: ảnh chạy tự động (ảnh lấy từ config.gallery)
+    4. Lời chúc    : lời chúc của khách hiện LIVE + thống kê + mã QR để khách quét gửi
+    5. Kết thúc    : chúc mừng năm mới
+
+  Điều khiển:
+    →  Space  PageDown   slide kế        ←  PageUp   slide trước
+    P  tạm dừng / chạy tiếp              F  bật/tắt toàn màn hình
+    Home / End  về slide đầu / cuối      Vuốt trái/phải trên màn hình cảm ứng
+  Nhảy thẳng tới một slide: thêm vào link  #open  #program  #gallery  #wishes  #close
+  (hoặc #1 đến #5), ví dụ trinh-chieu.html#wishes
+
+  Dữ liệu lời chúc lấy từ CÙNG nơi lưu với thư mời (js/data.js). Muốn hiện
+  lời chúc của khách trên màn hình chiếu thì phải dùng provider "supabase"
+  (xem README.md), vì chế độ "local" chỉ có dữ liệu trên chính máy đang mở.
+
+  Thời lượng từng slide: sửa mục "presentation" trong js/config.js.
+-->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trình chiếu Tiệc Tất Niên 2026</title>
+  <meta name="description" content="Bộ slide trình chiếu tại buổi Tiệc Tất Niên 2026">
+  <meta name="theme-color" content="#16060a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- base.css: biến màu/font + reset + .eyebrow + .orn + .btn dùng chung -->
+  <link rel="stylesheet" href="css/base.css">
+  <!-- present.css: toàn bộ bố cục của bộ slide -->
+  <link rel="stylesheet" href="css/present.css">
+</head>
+<body class="pr">
+
+  <!-- Hạt vàng lấp lánh ở nền (js/sparkle.js vẽ vào đây) -->
+  <canvas id="sparkle" aria-hidden="true"></canvas>
+
+  <!-- KHUNG SLIDE. Chỉ một slide có class "active" tại một thời điểm;
+       js/present.js chuyển class này theo thời gian và theo phím bấm. -->
+  <main class="deck" id="deck">
+
+    <!-- ===============================================================
+         SLIDE 1 - MỞ ĐẦU
+         .js-logo / .js-brand / .js-group được js/present.js điền từ config.js
+         (CONFIG.brand, CONFIG.groupName). Logo/tên tự ẩn nếu config để trống.
+         =============================================================== -->
+    <section class="slide" id="s-open" aria-label="Mở đầu">
+      <img class="pr-logo js-logo" alt="Logo" width="120" height="120" hidden>
+      <span class="eyebrow pr-brand js-brand" hidden></span>
+      <span class="pr-group js-group"></span>
+      <h1 class="pr-title">Tiệc Tất Niên</h1>
+      <div class="pr-year" aria-label="Hai nghìn không trăm hai mươi sáu">2026</div>
+      <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
+      <p class="pr-welcome">Chào mừng mọi người đến với đêm tiệc cuối năm. Cảm ơn một năm đã đồng hành cùng nhau.</p>
+      <ul class="pr-meta">
+        <li><span>Ngày</span><b id="prDate"></b></li>
+        <li><span>Giờ</span><b id="prTime"></b></li>
+        <li><span>Địa điểm</span><b id="prVenue"></b></li>
+      </ul>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 2 - CHƯƠNG TRÌNH
+         Danh sách #prProgram do present.js tạo từ CONFIG.program.
+         Phần đang diễn ra (theo giờ thật) được tô sáng và gắn nhãn.
+         =============================================================== -->
+    <section class="slide" id="s-program" aria-label="Chương trình">
+      <header class="pr-head">
+        <span class="eyebrow">Chương trình</span>
+        <h2>Đêm nay có gì</h2>
+      </header>
+      <ol class="pr-program" id="prProgram"></ol>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 3 - NHÌN LẠI MỘT NĂM
+         Mỗi ảnh là một .pr-tile phủ kín slide, ảnh nào đang hiện có class "on".
+         Chấm nhỏ #prGDots cho biết đang ở ảnh thứ mấy.
+         =============================================================== -->
+    <section class="slide slide-gallery" id="s-gallery" aria-label="Nhìn lại một năm">
+      <div class="pr-gallery" id="prGallery"></div>
+      <header class="pr-head pr-head-over">
+        <span class="eyebrow">Memory Lane</span>
+        <h2>Nhìn lại một năm</h2>
+      </header>
+      <div class="pr-gdots" id="prGDots" aria-hidden="true"></div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 4 - LỜI CHÚC TRỰC TIẾP
+         Bên trái: lần lượt từng lời chúc (khung #prQuote).
+         Bên phải: 3 số thống kê + mã QR để khách quét mở thư mời gửi lời chúc
+                   + chấm trạng thái kết nối.
+         Dữ liệu cập nhật ngay khi có khách gửi (không cần tải lại trang).
+         =============================================================== -->
+    <section class="slide" id="s-wishes" aria-label="Lời chúc từ mọi người">
+      <header class="pr-head">
+        <span class="eyebrow">Sổ lưu bút</span>
+        <h2>Lời chúc từ mọi người</h2>
+      </header>
+
+      <div class="pr-wishgrid">
+        <!-- Khung lời chúc. data-size (lg/md/sm) do JS đặt theo độ dài chữ để chữ luôn vừa khung -->
+        <article class="pr-quote" id="prQuote" data-size="lg" aria-live="polite">
+          <span class="pr-qmark" aria-hidden="true">&ldquo;</span>
+          <p class="pr-qtext" id="prWishText"></p>
+          <footer class="pr-qfoot">
+            <span class="pr-qname" id="prWishName"></span>
+            <span class="pr-chip" id="prWishChip" hidden></span>
+            <span class="pr-qidx" id="prWishIdx"></span>
+          </footer>
+        </article>
+
+        <aside class="pr-side">
+          <div class="pr-stats" aria-live="polite">
+            <div class="pr-stat"><b id="prPeople">0</b><span>Người tham dự</span></div>
+            <div class="pr-stat"><b id="prReplies">0</b><span>Lượt phản hồi</span></div>
+            <div class="pr-stat"><b id="prWishes">0</b><span>Lời chúc</span></div>
+          </div>
+
+          <!-- Mã QR: chỉ hiện khi có đường link công khai của thư mời (xem hướng dẫn trong README) -->
+          <div class="pr-qr" id="prQrBox" hidden>
+            <div class="pr-qrplate" id="prQr" role="img" aria-label="Mã QR mở thư mời để gửi lời chúc"></div>
+            <p>Quét mã để gửi lời chúc</p>
+            <small id="prQrUrl"></small>
+          </div>
+
+          <!-- Chấm trạng thái: xanh nhấp nháy = đang nhận dữ liệu trực tiếp -->
+          <span class="pr-live off" id="prLive"><i></i><span id="prLiveText">Đang kết nối</span></span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         SLIDE 5 - KẾT THÚC
+         =============================================================== -->
+    <section class="slide" id="s-close" aria-label="Kết thúc">
+      <img class="pr-logo js-logo" alt="Logo" width="120" height="120" hidden>
+      <h2 class="pr-bye">Chúc mừng năm mới</h2>
+      <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
+      <p class="pr-thanks">Cảm ơn mọi người đã cùng nhau đi qua một năm 2026.<br>Chúc cả nhà một năm mới an khang và thịnh vượng.</p>
+      <span class="eyebrow pr-brand js-brand" hidden></span>
+    </section>
+  </main>
+
+  <!-- Thông báo nổi ở góc: khách vừa gửi xác nhận/lời chúc mới (không hiện khi đang ở slide Lời chúc) -->
+  <div class="pr-toast" id="prToast" role="status" aria-live="polite" hidden>
+    <b id="prToastName"></b>
+    <span id="prToastMsg"></span>
+    <q id="prToastWish" hidden></q>
+  </div>
+
+  <!-- Nhãn "Đã tạm dừng" ở góc trên phải khi bấm P -->
+  <div class="pr-paused" id="prPaused" hidden>Đã tạm dừng</div>
+
+  <!-- THANH ĐIỀU KHIỂN dưới cùng. Tự mờ đi sau 3.5 giây không động chuột/phím,
+       di chuột hoặc bấm phím là hiện lại. -->
+
+  <footer class="pr-bar" id="prBar">
+    <div class="pr-dots" id="prDots"></div>
+    <p class="pr-hint">← → chuyển slide · P tạm dừng · F toàn màn hình</p>
+    <div class="pr-ctrl">
+      <button class="pr-btn" id="bPrev" type="button" aria-label="Slide trước">‹</button>
+      <button class="pr-btn" id="bPause" type="button">Tạm dừng</button>
+      <button class="pr-btn" id="bNext" type="button" aria-label="Slide kế">›</button>
+      <button class="pr-btn" id="bFull" type="button">Toàn màn hình</button>
+    </div>
+  </footer>
+
+  <!-- Vạch tiến độ nằm NGOÀI thanh điều khiển để vẫn hiện khi thanh tự ẩn -->
+  <div class="pr-progress" aria-hidden="true"><i id="prProgress"></i></div>
+
+  <!-- ===================================================================
+       NẠP JAVASCRIPT. THỨ TỰ BẮT BUỘC:
+         config      -> dữ liệu cấu hình, tạo ra TetApp
+         utils       -> hàm tiện ích (data.js cần)
+         data        -> lớp lưu dữ liệu, dùng chung với thư mời
+         vendor/qrcode -> thư viện vẽ mã QR (MIT, đóng kèm để chạy được khi mất mạng)
+         sparkle, fullscreen -> hiệu ứng nền, toàn màn hình
+         present     -> điều khiển bộ slide, nạp CUỐI CÙNG
+       =================================================================== -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/sparkle.js"></script>
+  <script src="js/fullscreen.js"></script>
+  <script src="js/present.js"></script>
+</body>
+</html>

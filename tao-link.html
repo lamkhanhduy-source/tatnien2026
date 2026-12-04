@@ -1,0 +1,99 @@
+<!doctype html>
+<!--
+  =====================================================================
+  CÔNG CỤ TẠO LINK + NỘI DUNG EMAIL CHO TỪNG KHÁCH (tao-link.html)
+  =====================================================================
+  Dành cho NGƯỜI TỔ CHỨC (không phải trang gửi cho khách). Cách dùng:
+    1. Dán địa chỉ web nơi bạn đã đưa thư mời lên mạng.
+    2. Dán danh sách khách, mỗi dòng một người:  Tên, email
+    3. Với từng khách, chọn một cách gửi:
+         - "Soạn thư"      : mở ứng dụng mail với tiêu đề, nội dung và link riêng điền sẵn
+         - "Sao chép thư HTML": chép lá thư đẹp (có nút bấm) rồi dán vào thư mới
+         - "Sao chép link" : chỉ lấy link riêng, tự viết thư
+         - "Tải bảng CSV"  : xuất cả danh sách (Tên, Email, Link) để gửi hàng loạt
+                             bằng chức năng trộn thư (mail merge) của Gmail/Outlook/Excel
+  Khách nhận thư, bấm nút, mở thư mời của riêng mình (chào đích danh).
+
+  Trang này chạy hoàn toàn trên máy bạn: danh sách khách KHÔNG được gửi đi đâu cả.
+  Nội dung thư lấy từ js/config.js (ngày giờ, địa điểm, tên đơn vị) và mẫu ở
+  js/email-template.js.
+-->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tạo thư mời gửi mail</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#16060a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tool.css">
+</head>
+<body>
+  <div class="wrap t-wrap">
+
+    <header class="t-head">
+      <span class="eyebrow">Dành cho người tổ chức</span>
+      <h1>Tạo thư mời gửi mail</h1>
+      <p>Mỗi khách nhận một link riêng. Khi mở link, thư mời chào đúng tên họ và điền sẵn tên vào form xác nhận.</p>
+    </header>
+
+    <!-- BƯỚC 1: địa chỉ web của thư mời -->
+    <section class="t-panel" aria-labelledby="t-h1">
+      <h2 id="t-h1"><span class="t-step">1</span> Địa chỉ web của thư mời</h2>
+      <label class="t-label" for="baseUrl">Địa chỉ nơi bạn đã đưa thư mời lên mạng</label>
+      <input class="t-input" type="text" id="baseUrl" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="https://ten-mien-cua-ban.vercel.app/">
+      <!-- Cảnh báo (js/link-tool.js điền): link chỉ mở được trên máy này, chưa có địa chỉ... -->
+      <p class="t-note" id="baseNote" role="status"></p>
+    </section>
+
+    <!-- BƯỚC 2: danh sách khách -->
+    <section class="t-panel" aria-labelledby="t-h2">
+      <h2 id="t-h2"><span class="t-step">2</span> Danh sách khách</h2>
+      <label class="t-label" for="guests">Mỗi dòng một người: Tên, email (email có thể bỏ trống)</label>
+      <textarea class="t-input" id="guests" rows="7" spellcheck="false"
+                placeholder="Nguyễn Văn A, a@example.com&#10;Trần Thị B | b@example.com&#10;Lê Văn C"></textarea>
+      <div class="t-row">
+        <span class="t-count" id="guestCount" aria-live="polite">Chưa có khách nào</span>
+        <button class="btn" id="btnSample" type="button">Điền danh sách mẫu</button>
+        <button class="btn" id="btnCsv" type="button" disabled>Tải bảng CSV</button>
+      </div>
+    </section>
+
+    <!-- BƯỚC 3: kết quả, mỗi khách một thẻ (js/link-tool.js tạo) -->
+    <section class="t-panel" aria-labelledby="t-h3">
+      <h2 id="t-h3"><span class="t-step">3</span> Link và thư cho từng khách</h2>
+      <p class="t-note" id="resultNote" role="status"></p>
+      <ul class="t-list" id="results"></ul>
+    </section>
+
+    <!-- Hướng dẫn ngắn về các cách gửi -->
+    <section class="t-panel t-help" aria-labelledby="t-h4">
+      <h2 id="t-h4">Gửi thư bằng cách nào?</h2>
+      <ul>
+        <li><b>Soạn thư:</b> nhanh nhất. Mở ứng dụng mail mặc định của máy với nội dung chữ thuần và link riêng. Nếu máy chưa cài ứng dụng mail thì nút có thể không phản ứng; khi đó dùng cách còn lại.</li>
+        <li><b>Sao chép thư HTML:</b> lá thư có định dạng đẹp và nút bấm. Bấm "Xem thư" để kiểm tra, bấm "Sao chép thư HTML", rồi dán (Ctrl+V) vào thư mới trong Gmail hoặc Outlook. Nếu trình duyệt không cho chép định dạng, nút sẽ chép mã HTML; khi đó hãy mở bản xem trước, bôi đen toàn bộ rồi chép và dán thủ công.</li>
+        <li><b>Gửi hàng loạt:</b> tải bảng CSV rồi dùng chức năng trộn thư (Mail Merge) của Gmail hoặc Outlook, chèn cột Link vào nội dung.</li>
+        <li><b>Lưu ý:</b> thư không chạy được nhạc, phong bì hay hoạt ảnh. Những thứ đó nằm ở trang thư mời mà khách mở bằng nút bấm.</li>
+      </ul>
+    </section>
+
+    <nav class="t-links" aria-label="Các trang khác của dự án">
+      <a href="index.html">Thư mời</a>
+      <a href="trinh-chieu.html">Trình chiếu</a>
+      <a href="countdown.html">Đếm ngược</a>
+    </nav>
+  </div>
+
+  <!-- Thứ tự nạp: config tạo TetApp, utils, mẫu email, rồi giao diện công cụ -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/email-template.js"></script>
+  <script src="js/link-tool.js"></script>
+</body>
+</html>

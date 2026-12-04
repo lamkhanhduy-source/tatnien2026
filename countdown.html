@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+  =====================================================================
+  TRANG ĐẾM NGƯỢC (countdown.html)
+  =====================================================================
+  Trang riêng chỉ có đồng hồ đếm ngược tới Tiệc Tất Niên, hợp để chiếu lên
+  màn hình lớn hoặc gửi link cho mọi người xem. Trước đây đồng hồ nằm trong
+  thư mời (index.html), nay đã tách ra đây.
+
+  Nội dung (ngày giờ, địa điểm, tên đơn vị, logo) lấy từ js/config.js.
+  Đồng hồ chạy bằng js/countdown.js (dùng lại nguyên bản, không sửa).
+
+  Phím tắt:  F = bật/tắt toàn màn hình.
+  Cách chạy: mở trực tiếp file này bằng trình duyệt, không cần server.
+-->
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Đếm ngược Tiệc Tất Niên 2026</title>
+  <meta name="description" content="Đồng hồ đếm ngược tới Tiệc Tất Niên 2026">
+  <meta name="theme-color" content="#16060a">
+
+  <!-- Cùng bộ font với thư mời để hai trang trông như một bộ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- base.css: biến màu/font + reset + .eyebrow + .orn dùng chung với thư mời -->
+  <link rel="stylesheet" href="css/base.css">
+  <!-- countdown.css: bố cục riêng của trang này -->
+  <link rel="stylesheet" href="css/countdown.css">
+</head>
+<body class="cd-page">
+
+  <!-- Hạt vàng lấp lánh bay lên ở nền (js/sparkle.js vẽ vào đây) -->
+  <canvas id="sparkle" aria-hidden="true"></canvas>
+
+  <main class="cd-stage">
+
+    <!-- Logo + tên đơn vị: js/countdown-page.js điền từ CONFIG.brand.
+         Nếu config không có logo/tên thì hai phần tử này tự ẩn. -->
+    <img class="cd-logo" id="cdLogo" alt="Logo" width="120" height="120" hidden>
+    <span class="eyebrow cd-brand" id="cdBrand" hidden></span>
+
+    <header class="cd-head">
+      <span class="cd-group" id="groupName">Đại gia đình</span>
+      <h1>Tiệc Tất Niên <span class="cd-year">2026</span></h1>
+      <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
+    </header>
+
+    <!-- 4 ô số. Id cd-d / cd-h / cd-m / cd-s và countNote là tên mà js/countdown.js
+         tìm để ghi số vào; ĐỪNG đổi các id này. role="timer": trình đọc màn hình
+         hiểu đây là đồng hồ (aria-live="off" để không đọc lại mỗi giây). -->
+    <section class="cd-count" id="count" role="timer" aria-live="off" aria-label="Thời gian còn lại">
+      <div class="cd-unit"><b id="cd-d">00</b><span>Ngày</span></div>
+      <div class="cd-unit"><b id="cd-h">00</b><span>Giờ</span></div>
+      <div class="cd-unit"><b id="cd-m">00</b><span>Phút</span></div>
+      <div class="cd-unit"><b id="cd-s">00</b><span>Giây</span></div>
+    </section>
+
+    <!-- Dòng "Đến thứ bảy, 30/1/2027 18:00 (giờ Việt Nam)" do countdown.js ghi -->
+    <p class="cd-note" id="countNote"></p>
+
+    <!-- Hiện ra khi đồng hồ về 0 (js/countdown-page.js bỏ thuộc tính hidden) -->
+    <p class="cd-started" id="cdStarted" hidden>Tiệc đã bắt đầu. Chúc mừng năm mới!</p>
+
+    <!-- Thời gian và địa điểm, điền từ CONFIG -->
+    <ul class="cd-meta">
+      <li><span>Thời gian</span><b id="cdWhen"></b></li>
+      <li><span>Địa điểm</span><b id="cdWhere"></b></li>
+    </ul>
+
+    <!-- Lối đi sang các trang khác. Nút toàn màn hình ẩn khi đã vào toàn màn hình. -->
+    <nav class="cd-links" aria-label="Điều hướng">
+      <a class="btn" href="index.html">Xem thư mời</a>
+      <button class="btn" id="cdFull" type="button">Toàn màn hình (F)</button>
+    </nav>
+  </main>
+
+  <!-- Thứ tự nạp: config tạo TetApp, utils/countdown dùng TetApp, trang cuối cùng -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/sparkle.js"></script>
+  <script src="js/fullscreen.js"></script>
+  <script src="js/countdown-page.js"></script>
+</body>
+</html>

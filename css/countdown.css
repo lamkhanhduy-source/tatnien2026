@@ -1,0 +1,109 @@
+/* =====================================================================
+   countdown.css - GIAO DIỆN TRANG ĐẾM NGƯỢC (countdown.html)
+   ---------------------------------------------------------------------
+   Dùng lại biến màu/font và các thành phần .eyebrow, .orn, .btn của
+   base.css (nên countdown.html nạp base.css trước file này).
+   Chữ số rất lớn, tự co theo cả chiều rộng lẫn chiều cao màn hình, để
+   chiếu máy chiếu (ngang) hay xem trên điện thoại (dọc) đều gọn.
+   ===================================================================== */
+
+/* Hạt vàng: canvas phủ kín, nằm sau nội dung, không chặn thao tác bấm */
+#sparkle {
+  position: fixed; inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Khối nội dung: căn giữa cả hai chiều, cao ít nhất bằng màn hình.
+   dvh = chiều cao "động" (đã trừ thanh địa chỉ trên điện thoại). */
+.cd-stage {
+  position: relative; z-index: 1;               /* nằm trên canvas */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(12px, 2.4vh, 24px);
+  text-align: center;
+  /* Lề trái/phải tối thiểu 16px, lớn hơn nếu máy có tai thỏ (giống .wrap của thư mời) */
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px;
+}
+
+/* Logo + tên đơn vị */
+.cd-logo { width: clamp(64px, 12vh, 120px); height: auto; object-fit: contain; }
+.cd-brand { max-width: 60ch; line-height: 1.5; }   /* tên đơn vị dài: tự xuống dòng */
+
+/* Tiêu đề */
+.cd-head { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.4vh, 14px); }
+.cd-group { font-size: 12px; letter-spacing: .38em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.cd-head h1 {
+  font-size: clamp(32px, min(8vw, 9vh), 84px);
+  letter-spacing: .12em; padding-left: .12em;    /* bù khoảng cách chữ cuối để căn giữa chuẩn */
+}
+/* Số năm tô gradient vàng giống chữ "2026" ở thư mời */
+.cd-year {
+  background: linear-gradient(180deg, #f6e2ac 0%, #d8b46e 45%, #a97e36 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ---------- 4 ô đếm ngược ---------- */
+.cd-count {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));  /* 4 ô đều nhau, được phép co */
+  gap: clamp(8px, 2vw, 28px);
+  width: min(100%, 1100px);
+}
+.cd-unit {
+  background: linear-gradient(180deg, rgba(142, 31, 49, .35), rgba(42, 10, 18, .7));
+  border: 1px solid var(--line); border-radius: clamp(10px, 1.6vw, 18px);
+  padding: clamp(14px, 3vh, 34px) 4px clamp(10px, 2vh, 22px);
+  min-width: 0;                                  /* cho phép ô co lại, không làm tràn trang */
+}
+.cd-unit b {
+  display: block;
+  font-family: var(--font-display); font-weight: 600; line-height: 1;
+  /* Cỡ chữ theo cái nhỏ hơn giữa 14% chiều rộng và 24% chiều cao, chặn trong 40..200px */
+  font-size: clamp(40px, min(14vw, 24vh), 200px);
+  color: var(--champagne);
+  font-variant-numeric: tabular-nums;            /* các chữ số rộng bằng nhau -> số không "nhảy" */
+  text-shadow: 0 0 40px rgba(216, 180, 110, .25);
+}
+.cd-unit span {
+  display: block; margin-top: clamp(6px, 1.2vh, 14px);
+  font-size: clamp(10px, 1.6vh, 16px); letter-spacing: .26em; text-transform: uppercase; color: var(--muted);
+}
+
+.cd-note { color: var(--muted); font-size: clamp(12px, 2vh, 16px); }
+
+/* Dòng thông báo khi hết giờ */
+.cd-started {
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(24px, 5vh, 44px); color: var(--champagne);
+  animation: cdPop .9s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes cdPop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+
+/* Hai dòng: thời gian, địa điểm */
+.cd-meta {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 10px clamp(20px, 5vw, 64px);
+}
+.cd-meta li { display: grid; gap: 2px; min-width: 0; }
+.cd-meta span { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.cd-meta b {
+  font-family: var(--font-display); font-weight: 600; color: var(--champagne);
+  font-size: clamp(18px, 3vh, 28px); line-height: 1.2;
+  overflow-wrap: anywhere;                       /* địa chỉ dài tự xuống dòng */
+}
+
+.cd-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+
+/* Đã vào toàn màn hình (trình chiếu): ẩn nút cho sạch mắt.
+   Class "is-full" do js/countdown-page.js gắn lên <body>. */
+.is-full .cd-links { display: none; }
+
+/* Màn hình thấp (điện thoại xoay ngang): thu nhỏ khoảng cách để vừa một màn */
+@media (max-height: 520px) {
+  .cd-stage { padding-block: 16px; gap: 8px; }
+  .cd-logo { display: none; }
+}

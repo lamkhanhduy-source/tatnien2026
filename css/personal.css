@@ -1,0 +1,46 @@
+/* =====================================================================
+   personal.css - KIỂU CHO THƯ MỜI CÁ NHÂN HÓA (index.html?ten=...)
+   ---------------------------------------------------------------------
+   Chỉ có tác dụng khi đường link có ?ten=Tên khách. Khi không có tên,
+   các phần tử này không được tạo/hiển thị nên thư mời trông y như cũ.
+   js/personalize.js sinh ra hai thứ:
+     1. Dòng "Thư mời dành riêng cho <tên>" trong phần Hero
+     2. Dòng tên khách ngay trên lá thư ở màn hình phong bì
+   ===================================================================== */
+
+/* 1) Dòng chào riêng ở Hero: viên thuốc viền vàng */
+.guest-greeting {
+  margin-top: 4px;
+  max-width: 100%;
+  padding: 10px 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(142, 31, 49, .35), rgba(42, 10, 18, .6));
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--champagne);
+  text-align: center;
+  overflow-wrap: anywhere;            /* tên dài tự xuống dòng thay vì làm tràn trang */
+}
+
+/* Hoạt ảnh "hiện lần lượt" của Hero (sections.css) đã áp cho mọi phần tử con
+   (.opened .hero > *) và trễ thêm 0.12s cho mỗi phần tử từ 2 đến 6.
+   Dòng chào là phần tử thứ 7 nên cần tự khai báo độ trễ tiếp theo. */
+.opened .hero > .guest-greeting { animation-delay: .72s; }
+
+/* 2) Tên khách trên lá thư ở màn hình phong bì (nằm giữa dòng "Trân trọng kính mời"
+      và dòng "Tiệc Tất Niên 2026"). Một dòng, quá dài thì cắt bằng dấu "..." */
+.letter .letter-to {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0;                  /* đè letter-spacing rộng của <small> */
+  text-transform: none;               /* giữ nguyên hoa/thường của tên */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

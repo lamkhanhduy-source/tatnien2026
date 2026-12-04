@@ -12,6 +12,13 @@
 
   Cách chạy: mở trực tiếp file này bằng trình duyệt (không cần server).
   Muốn dùng dữ liệu chung giữa các thiết bị: xem README.md.
+
+  CÁC TRANG KHÁC CỦA DỰ ÁN:
+    - index.html        (file này) thư mời, gửi qua email cho từng khách
+    - countdown.html    đếm ngược (đã tách riêng khỏi thư mời)
+    - trinh-chieu.html  trình chiếu toàn màn hình tại buổi tiệc
+    - tao-link.html     công cụ tạo link + nội dung email cho từng khách
+  Thư mời cá nhân hóa: thêm ?ten=Tên vào đường link (xem js/personalize.js).
 -->
 <html lang="vi">
 <head>
@@ -37,6 +44,8 @@
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/rsvp.css">
   <link rel="stylesheet" href="css/player.css">
+  <!-- Kiểu cho dòng "Thư mời dành riêng cho..." (chỉ hiện khi link có ?ten=) -->
+  <link rel="stylesheet" href="css/personal.css">
 </head>
 <body>
 
@@ -89,23 +98,17 @@
       <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
       <p class="welcome">Một năm nhiều nỗ lực và nhiều kỷ niệm. Trân trọng kính mời bạn cùng quây quần, nâng ly và đón năm mới bên mọi người.</p>
       <span class="signoff">Rất mong được gặp bạn</span>
+      <!-- Dòng "Thư mời dành riêng cho <tên>": luôn ẩn (hidden), chỉ hiện khi đường
+           link có ?ten=Tên khách. js/personalize.js điền chữ và bỏ hidden.
+           Đặt cuối header để các phần tử phía trên giữ nguyên thứ tự hoạt ảnh. -->
+      <p class="guest-greeting" id="guestGreeting" hidden></p>
     </header>
 
     <!-- ===============================================================
-         3) ĐẾM NGƯỢC
-         4 ô số được js/countdown.js cập nhật mỗi giây.
-         Class "reveal" = xuất hiện mượt khi cuộn tới (js/reveal.js).
+         3) ĐẾM NGƯỢC: ĐÃ TÁCH RA TRANG RIÊNG (countdown.html)
+         Mục này không còn nằm trong thư mời. Giữ lại dòng ghi chú để số
+         thứ tự các mục bên dưới không bị lệch.
          =============================================================== -->
-    <section class="sec reveal" aria-labelledby="h-count">
-      <div class="sec-head"><span class="eyebrow">Đếm ngược</span><h2 id="h-count">Còn bao lâu nữa</h2></div>
-      <div class="count" id="count" role="timer" aria-live="off">
-        <div class="unit"><b id="cd-d">00</b><span>Ngày</span></div>
-        <div class="unit"><b id="cd-h">00</b><span>Giờ</span></div>
-        <div class="unit"><b id="cd-m">00</b><span>Phút</span></div>
-        <div class="unit"><b id="cd-s">00</b><span>Giây</span></div>
-      </div>
-      <p class="count-note" id="countNote"></p>
-    </section>
 
     <!-- ===============================================================
          4) THÔNG TIN SỰ KIỆN: ngày, giờ, địa điểm, trang phục
@@ -238,20 +241,22 @@
          config  -> dữ liệu cấu hình, tạo ra TetApp
          utils   -> hàm tiện ích dùng chung
          content -> đổ nội dung tĩnh (ngày giờ, chương trình, ảnh)
-         countdown, music, envelope, reveal -> các hiệu ứng
+         music, envelope, reveal -> các hiệu ứng
+                   (đếm ngược đã tách sang countdown.html nên không nạp countdown.js)
          data    -> lớp lưu dữ liệu (Supabase / Claude / localStorage)
          rsvp    -> form + tường lời chúc, dùng data.js
+         personalize -> cá nhân hóa theo ?ten= (đọc tên khách từ đường link)
          main    -> khởi động tất cả, luôn nạp CUỐI CÙNG
        =================================================================== -->
   <script src="js/config.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/content.js"></script>
-  <script src="js/countdown.js"></script>
   <script src="js/music.js"></script>
   <script src="js/envelope.js"></script>
   <script src="js/reveal.js"></script>
   <script src="js/data.js"></script>
   <script src="js/rsvp.js"></script>
+  <script src="js/personalize.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

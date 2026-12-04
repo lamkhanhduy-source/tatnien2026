@@ -1,0 +1,69 @@
+/* =====================================================================
+   tool.css - GIAO DIỆN CÔNG CỤ TẠO LINK / EMAIL (tao-link.html)
+   ---------------------------------------------------------------------
+   Trang làm việc cho người tổ chức: gọn, dễ đọc, dùng lại màu/font và
+   .eyebrow, .btn của base.css (nạp base.css trước file này).
+   ===================================================================== */
+
+.t-wrap { max-width: 760px; padding-block: 40px 72px; display: grid; gap: 20px; }
+
+/* ---------- Đầu trang ---------- */
+.t-head { display: grid; gap: 10px; justify-items: center; text-align: center; padding-bottom: 8px; }
+.t-head h1 { font-size: clamp(30px, 8vw, 44px); letter-spacing: .02em; }
+.t-head p { max-width: 52ch; color: var(--muted); }
+
+/* ---------- Khung từng bước ---------- */
+.t-panel {
+  display: grid; gap: 12px; min-width: 0;
+  background: linear-gradient(180deg, rgba(58, 13, 22, .75), rgba(30, 8, 14, .85));
+  border: 1px solid var(--line); border-radius: 14px; padding: 22px 20px;
+}
+.t-panel h2 { font-size: 26px; display: flex; align-items: center; gap: 12px; }
+/* Số bước tròn viền vàng */
+.t-step {
+  flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px;
+  border: 1px solid var(--gold); border-radius: 50%;
+  font: 600 14px/1 var(--font-body); color: var(--gold);
+}
+
+.t-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+/* Ô nhập: font 16px để iPhone không tự phóng to khi chạm vào */
+.t-input {
+  width: 100%; font: 400 16px/1.5 var(--font-body); color: var(--text);
+  background: rgba(16, 4, 8, .6); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.t-input::placeholder { color: #8f7b63; }
+.t-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(216, 180, 110, .18); }
+textarea.t-input { resize: vertical; min-height: 140px; }
+
+.t-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.t-count { margin-right: auto; color: var(--muted); font-size: 13.5px; }
+.t-note { color: var(--muted); font-size: 13.5px; min-height: 1.2em; }
+.t-note.warn { color: #f0c987; }          /* cảnh báo: vàng cam nhạt */
+
+/* ---------- Danh sách khách ---------- */
+.t-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.t-guest {
+  display: grid; gap: 10px; min-width: 0;
+  padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(16, 4, 8, .5);
+}
+.t-who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.t-who b { font-family: var(--font-display); font-size: 21px; color: var(--champagne); overflow-wrap: anywhere; }
+.t-who span { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.t-who span.t-missing { color: #f0c987; }   /* khách chưa có email */
+.t-link { font-size: 13px; }                /* ô link chỉ đọc, bấm vào là bôi đen sẵn */
+.t-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.t-actions .btn { padding: 10px 16px; font-size: 12px; min-height: 40px; }
+
+/* Bản xem trước thư: khung trắng nền tối của chính thư, không kế thừa style của trang */
+.t-preview { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #16060a; }
+.t-preview iframe { display: block; width: 100%; height: 600px; border: 0; background: #16060a; }
+
+/* ---------- Hướng dẫn ---------- */
+.t-help ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--muted); font-size: 14px; }
+.t-help b { color: var(--champagne); font-weight: 600; }
+
+/* ---------- Liên kết các trang ---------- */
+.t-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; }
+.t-links a { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }

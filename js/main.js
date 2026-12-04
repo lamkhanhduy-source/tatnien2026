@@ -8,12 +8,14 @@
   "use strict";
 
   function start() {
-    TetApp.content.init();    // 1. đổ ngày giờ, địa điểm, chương trình, ảnh vào trang
-    TetApp.countdown.init();  // 2. chạy đồng hồ đếm ngược
-    TetApp.music.init();      // 3. gắn sự kiện cho nút nhạc (nhạc chưa phát)
-    TetApp.envelope.init();   // 4. chuẩn bị phong bì (bấm mới mở, mở xong mới phát nhạc)
-    TetApp.reveal.init();     // 5. hiệu ứng hiện dần khi cuộn
-    TetApp.rsvp.init();       // 6. form + tường lời chúc (kết nối nơi lưu dữ liệu)
+    TetApp.content.init();      // 1. đổ ngày giờ, địa điểm, chương trình, ảnh vào trang
+    // (Đồng hồ đếm ngược đã tách sang trang riêng countdown.html,
+    //  nên thư mời này không còn gọi TetApp.countdown.init().)
+    TetApp.music.init();        // 2. gắn sự kiện cho nút nhạc (nhạc chưa phát)
+    TetApp.envelope.init();     // 3. chuẩn bị phong bì (bấm mới mở, mở xong mới phát nhạc)
+    TetApp.reveal.init();       // 4. hiệu ứng hiện dần khi cuộn
+    TetApp.rsvp.init();         // 5. form + tường lời chúc (kết nối nơi lưu dữ liệu)
+    TetApp.personalize.init();  // 6. nếu link có ?ten=Tên khách: chào đích danh + điền sẵn tên
   }
 
   // Các script nằm cuối <body> nên DOM thường đã sẵn sàng;

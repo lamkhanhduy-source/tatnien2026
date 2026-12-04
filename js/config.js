@@ -72,5 +72,48 @@ TetApp.CONFIG = {
     url: "https://itxnntcfxjmxhcjxszhn.supabase.co",        // ví dụ: "https://abcdxyz.supabase.co"
     anonKey: "sb_publishable_35slWoMPmTScEEvS57XJ3Q_ikiOLbd0",    // khóa "anon public" trong Project Settings > API
     table: "rsvps"  // tên bảng (tạo bằng đoạn SQL trong README.md)
+  },
+
+  /* =====================================================================
+     CÁC MỤC DƯỚI ĐÂY LÀ MỚI (phục vụ trang trình chiếu, trang đếm ngược và
+     công cụ gửi mail). Các mục phía trên giữ nguyên như cũ.
+     ===================================================================== */
+
+  /* ---------- 5. THƯƠNG HIỆU (logo + tên đơn vị) ----------
+     Dùng cho trang trình chiếu (trinh-chieu.html) và trang đếm ngược
+     (countdown.html), để giống màn hình phong bì của thư mời.
+     LƯU Ý: trong index.html, màn hình phong bì đang ghi cứng đúng logo và tên
+     này. Nếu đổi tên/logo thì sửa cả ở đó cho đồng bộ.
+     Để logo là "" nếu không muốn hiện logo. */
+  brand: {
+    logo: "article-2060.png",
+    name: "QUỸ HỌC BỔNG THẮP SÁNG NIỀM TIN - CỘNG ĐỒNG CẦN THƠ"
+  },
+
+  /* ---------- 6. ĐƯỜNG LINK CÔNG KHAI CỦA THƯ MỜI ----------
+     Địa chỉ web nơi bạn đưa thư mời lên mạng, ví dụ
+     "https://tiec-tat-nien.vercel.app/".
+     Dùng để: (1) vẽ mã QR trên trang trình chiếu cho khách quét gửi lời chúc,
+              (2) tạo link riêng cho từng khách trong tao-link.html.
+     Để "" thì các trang tự lấy địa chỉ của chính nơi đang mở (chỉ có tác dụng
+     khi trang đã nằm trên mạng, không có tác dụng khi mở file trực tiếp). */
+  publicUrl: "",
+
+  /* ---------- 7. TRANG TRÌNH CHIẾU: thời lượng mỗi slide (đơn vị GIÂY) ----------
+     open        : slide mở đầu
+     program     : slide chương trình
+     galleryEach : thời gian dừng ở MỖI ảnh trong slide ảnh
+     wishEach    : thời gian dừng ở MỖI lời chúc
+     wishMin/Max : slide lời chúc không ngắn hơn / dài hơn mức này
+                   (thực tế = số lời chúc x wishEach, bị chặn trong khoảng này)
+     close       : slide kết thúc */
+  presentation: {
+    open: 12,
+    program: 18,
+    galleryEach: 5,
+    wishEach: 8,
+    wishMin: 15,
+    wishMax: 90,
+    close: 14
   }
 };

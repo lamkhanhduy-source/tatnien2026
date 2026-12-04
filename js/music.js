@@ -88,7 +88,12 @@
   function schedule() {
     while (nextTime < ctx.currentTime + 0.8) {
       var i = step % 16;                                   // vị trí trong giai điệu
-      if (i % 4 === 0) chordPad(CHORDS[i / 4], nextTime, BEAT * 4.2); // đổi hợp âm mỗi 4 nốt
+      // Đổi hợp âm mỗi 4 nốt. CHORDS chứa TÊN nốt ("D3"...), phải đổi sang tần số (Hz)
+      // qua bảng NOTE trước khi đưa cho chordPad. (Bản trước đưa thẳng tên nốt nên
+      // trình duyệt báo lỗi "non-finite" và nhạc không phát ra tiếng nào.)
+      if (i % 4 === 0) {
+        chordPad(CHORDS[i / 4].map(function (name) { return NOTE[name]; }), nextTime, BEAT * 4.2);
+      }
       pluck(NOTE[MELODY[i]], nextTime, BEAT * 1.6, 0.11);  // nốt giai điệu
       if (i % 2 === 0) {                                   // nốt trầm, cách một nốt
         pluck(NOTE[CHORDS[Math.floor(i / 4)][0]], nextTime, BEAT * 1.2, 0.07);
