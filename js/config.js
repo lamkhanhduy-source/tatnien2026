@@ -66,7 +66,7 @@ TetApp.CONFIG = {
                     Điền url + anonKey bên dưới (xem README.md để tạo).
        "claude"   : chỉ dùng khi dán trang này vào Claude Artifact
                     (dùng cơ sở dữ liệu có sẵn của Claude). */
-  provider: "local",
+  provider: "supabase",
 
   supabase: {
     url: "https://itxnntcfxjmxhcjxszhn.supabase.co",        // ví dụ: "https://abcdxyz.supabase.co"
