@@ -97,7 +97,7 @@ TetApp.CONFIG = {
               (2) tạo link riêng cho từng khách trong tao-link.html.
      Để "" thì các trang tự lấy địa chỉ của chính nơi đang mở (chỉ có tác dụng
      khi trang đã nằm trên mạng, không có tác dụng khi mở file trực tiếp). */
-  publicUrl: "",
+  publicUrl: "https://tatnien2026-orpin.vercel.app/",
 
   /* ---------- 7. TRANG TRÌNH CHIẾU: thời lượng mỗi slide (đơn vị GIÂY) ----------
      open        : slide mở đầu
