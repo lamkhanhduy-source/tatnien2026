@@ -104,7 +104,7 @@
   }
 
   /** Bắt đầu phát (có hiệu ứng nhỏ dần lên trong 1.2 giây). Trả về Promise<boolean>. */
-  function start() {
+  function startSynth() {
     var AC = window.AudioContext || window.webkitAudioContext; // webkit: Safari cũ
     if (!AC) return Promise.resolve(false);                    // trình duyệt không hỗ trợ
 
@@ -130,7 +130,7 @@
   }
 
   /** Dừng phát (nhỏ dần trong 0.5 giây rồi tạm dừng AudioContext để tiết kiệm pin). */
-  function stop() {
+  function stopSynth() {
     if (!ctx) return;
     master.gain.cancelScheduledValues(ctx.currentTime);
     master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
@@ -139,6 +139,29 @@
     timer = null;
     playing = false;
     setTimeout(function () { if (!playing && ctx) ctx.suspend(); }, 600);
+  }
+
+  /* ---------- NHẠC TỪ FILE MP3 ---------- */
+  var FILE = "music/nhac-tet.mp3";   // đổi đường dẫn ở đây nếu đặt tên khác
+  var audio = new Audio(FILE);
+  audio.loop = true;                 // lặp lại
+  audio.volume = 0.7;                // âm lượng 0..1 (iPhone dùng âm lượng máy)
+  audio.preload = "auto";
+  audio.onerror = function () { audio = null; };   // không có file -> dùng nhạc tự tạo
+
+  function start() {
+    if (!audio) return startSynth();
+    return audio.play().then(
+      function () { playing = true; return true; },
+      function (err) {
+        if (err.name === "NotAllowedError") return false;  // trình duyệt chặn, bấm nút nhạc
+        audio = null;
+        return startSynth();
+      });
+  }
+  function stop() {
+    if (!audio) return stopSynth();
+    audio.pause(); playing = false;
   }
 
   /* ---------------------------------------------------------------
