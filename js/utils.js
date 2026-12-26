@@ -85,6 +85,6 @@ TetApp.utils.photos = function (box, src, alt) {
     box.append(img);
   });
   if (imgs.length < 2) return;
-  setInterval(next, 3000);                 // đổi ảnh sau mỗi 3 giây
+  setInterval(next, 10000);                 // đổi ảnh sau mỗi 3 giây
   box.addEventListener("click", next);     // chạm để đổi ngay
 };
