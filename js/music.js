@@ -29,21 +29,21 @@
   var nextTime = 0;    // thời điểm (giây, theo đồng hồ âm thanh) của nốt kế tiếp
   var playing = false; // đang phát?
 
-  var BEAT = 0.62;     // độ dài một nhịp (giây). Tăng số này = nhạc chậm hơn.
+  // var BEAT = 0.62;     // độ dài một nhịp (giây). Tăng số này = nhạc chậm hơn.
 
   // Bảng tần số (Hz) của các nốt dùng trong bài.
-  var NOTE = {
-    B2: 123.47, D3: 146.83, E3: 164.81, "F#3": 185.00, G3: 196.00, A3: 220.00,
-    B3: 246.94, D4: 293.66, "F#4": 369.99, A4: 440.00, B4: 493.88,
-    D5: 587.33, E5: 659.25, "F#5": 739.99, A5: 880.00, B5: 987.77, D6: 1174.66
-  };
+  // var NOTE = {
+  //   B2: 123.47, D3: 146.83, E3: 164.81, "F#3": 185.00, G3: 196.00, A3: 220.00,
+  //   B3: 246.94, D4: 293.66, "F#4": 369.99, A4: 440.00, B4: 493.88,
+  //   D5: 587.33, E5: 659.25, "F#5": 739.99, A5: 880.00, B5: 987.77, D6: 1174.66
+  // };
 
   // Giai điệu 16 nốt (lặp lại mãi)
-  var MELODY = ["A4", "D5", "F#5", "A5", "F#5", "D5", "E5", "F#5",
-                "B4", "D5", "F#5", "B5", "A5", "F#5", "E5", "D5"];
+  // var MELODY = ["A4", "D5", "F#5", "A5", "F#5", "D5", "E5", "F#5",
+  //               "B4", "D5", "F#5", "B5", "A5", "F#5", "E5", "D5"];
 
   // 4 hợp âm nền, mỗi hợp âm gồm 3 nốt: [D] [Bm] [G] [A]
-  var CHORDS = [["D3", "A3", "F#4"], ["B2", "F#3", "D4"], ["G3", "B3", "D4"], ["A3", "D4", "F#4"]];
+  // var CHORDS = [["D3", "A3", "F#4"], ["B2", "F#3", "D4"], ["G3", "B3", "D4"], ["A3", "D4", "F#4"]];
 
   /**
    * Gảy một nốt kiểu đàn "pluck": âm to nhanh rồi tắt dần.
