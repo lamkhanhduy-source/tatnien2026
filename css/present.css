@@ -267,7 +267,9 @@ html, body { height: 100%; overflow: hidden; }
   .slide.active > * { animation: none; }
 }
 
-/* ---- Trình chiếu: thấy TRỌN bức ảnh, không cắt, không tràn ---- */
-.pr-tile img{object-fit:contain !important;top:11% !important;bottom:auto !important;
-  left:3% !important;width:94% !important;height:70% !important;animation:none !important;transform:none !important}
-.pr-tile::after{display:none}
+/* ---- Trình chiếu: giữ kiểu cũ nhưng không cắt ảnh ---- */
+.pr-tile img{object-fit:contain !important}
+/* phóng chậm từ 93% lên 100% nên không bao giờ tràn ra ngoài */
+.pr-tile.on img{animation-name:prKenFull}
+@keyframes prKenFull{from{transform:scale(.93)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pr-tile.on img{animation:none}}
