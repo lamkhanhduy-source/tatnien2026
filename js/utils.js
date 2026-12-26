@@ -62,29 +62,57 @@
 })();
 
 /* Một ô nhiều ảnh: src là chuỗi (1 ảnh) hoặc mảng (nhiều ảnh tự chuyển).
-   Ảnh sai tên / chưa có sẽ được bỏ qua. */
+   Ở thư mời, khung tự co dãn mượt theo tỉ lệ ảnh. Ảnh sai tên được bỏ qua. */
 TetApp.utils.photos = function (box, src, alt) {
-  box.style.background = "linear-gradient(155deg,#7a1627,#42060f)";   // nền khi chưa có ảnh
-  var imgs = [], cur = null;
-  function show(img) {
-    imgs.forEach(function (im) { im.style.opacity = im === img ? 1 : 0; });
+  var DELAY = 10000;   // đổi ảnh sau mỗi 10 giây
+  var imgs = [], cur = null, visible = true, busy = false, z = 0;
+  box.style.background = "linear-gradient(155deg,#7a1627,#42060f)";
+
+  function fit() {     // chỉnh chiều cao khung theo ảnh đang hiện
+    if (!cur || !box.closest("#page .gallery")) return;
+    var h = box.clientWidth * cur.naturalHeight / cur.naturalWidth;
+    box.style.height = Math.round(Math.min(h, innerHeight * 0.8)) + "px";   // ảnh dọc: tối đa 80% màn hình
+  }
+  function show(img) { // ảnh mới hiện dần ĐÈ LÊN ảnh cũ nên không bị chớp tối
+    var old = cur;
     cur = img;
+    img.style.transition = "none";
+    img.style.opacity = 0;
+    img.style.zIndex = z = 1 - z;
+    if (old) old.style.zIndex = 1 - z;
+    void img.offsetWidth;
+    img.style.transition = "opacity .9s ease";
+    img.style.opacity = 1;
+    fit();
+    setTimeout(function () {
+      imgs.forEach(function (im) { if (im !== cur) im.style.opacity = 0; });
+      busy = false;
+    }, 950);
   }
   function next() {
     var ok = imgs.filter(function (im) { return im.complete && im.naturalWidth; });
-    if (ok.length) show(ok[(ok.indexOf(cur) + 1) % ok.length]);
+    if (busy || ok.length < 2) return;
+    var img = ok[(ok.indexOf(cur) + 1) % ok.length];
+    busy = true;
+    // giải mã ảnh xong mới chuyển -> không khựng
+    var ready = img.decode ? img.decode() : Promise.resolve();
+    ready.then(function () { show(img); }, function () { show(img); });
   }
   [].concat(src).forEach(function (s) {
     var img = document.createElement("img");
     img.alt = alt;
-    img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s";
+    img.decoding = "async";
+    img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0";
     img.onload = function () { if (!cur) show(img); };
     img.onerror = function () { img.remove(); };
     img.src = s;
     imgs.push(img);
     box.append(img);
   });
+  addEventListener("resize", fit);
+  if ("IntersectionObserver" in window)   // chỉ đổi ảnh ở ô đang nhìn thấy
+    new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }).observe(box);
   if (imgs.length < 2) return;
-  setInterval(next, 10000);                 // đổi ảnh sau mỗi 10 giây
-  box.addEventListener("click", next);     // chạm để đổi ngay
+  setInterval(function () { if (visible && !document.hidden) next(); }, DELAY);
+  box.addEventListener("click", next);    // chạm để đổi ngay
 };
