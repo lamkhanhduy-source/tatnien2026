@@ -112,12 +112,12 @@ TetApp.CONFIG = {
                    (thực tế = số lời chúc x wishEach, bị chặn trong khoảng này)
      close       : slide kết thúc */
   presentation: {
-    open: 12,
-    program: 18,
-    galleryEach: 5,
-    wishEach: 8,
+    open: 30,
+    program: 20,
+    galleryEach: 30,
+    wishEach: 15,
     wishMin: 15,
     wishMax: 90,
-    close: 14
+    close: 30
   }
 };
