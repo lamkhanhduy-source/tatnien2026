@@ -7,20 +7,20 @@
   c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000";
   document.body.appendChild(c);
   function size() {
-    var d = Math.min(devicePixelRatio || 1, 2);
+    var d = innerWidth < 600 ? 1 : Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
   }
   addEventListener("resize", size); size();
 
   var sparks = [], petals = [], colors = ["#ffd35a", "#ff3b30", "#ff7aa8", "#fff0c2", "#ff9f2e"];
-  for (var i = 0, n = W < 600 ? 22 : 45; i < n; i++)
+  for (var i = 0, n = W < 600 ? 14 : 45; i < n; i++)
     petals.push({ x: Math.random() * W, y: Math.random() * H, r: 3 + Math.random() * 4, v: .4 + Math.random(), a: Math.random() * 6, col: i % 3 ? "#ff8fb4" : "#ffd23f" });
 
   function burst(px, py) {
-    if (sparks.length > 400) return;
+    if (sparks.length > (W < 600 ? 180 : 400)) return;
     var col = colors[Math.random() * colors.length | 0];
-    for (var i = 0; i < 60; i++) {
-      var a = i / 60 * 6.283, s = 1 + Math.random() * 4;
+    for (var i = 0; i < (W < 600 ? 36 : 60); i++) {
+      var a = i / (W < 600 ? 36 : 60) * 6.283, s = 1 + Math.random() * 4;
       sparks.push({ x: px, y: py, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1, col: col });
     }
   }

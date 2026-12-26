@@ -111,3 +111,20 @@ footer::after{content:"🧧 Chúc mừng năm mới 🧧";font-weight:600;color:
   #page .sec-head::after{animation:spin 8s linear infinite}
   #page .timeline .dot{animation:halo 1s infinite alternate}
 }
+
+/* ---- Giữ màn hình đứng yên (không trượt ngang, không nảy) ---- */
+html,body{overflow-x:hidden;overscroll-behavior:none}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{touch-action:pan-y pinch-zoom}
+#page .facts li:hover,#page .tile:hover{translate:none}
+.tile:hover img,.tile:hover .art{transform:none}
+
+/* ---- Điện thoại: giữ hiệu ứng, bỏ phần vẽ lại nặng ---- */
+@media (max-width:700px),(pointer:coarse){
+  #page .facts li,#page .timeline li>:last-child,#page .tile,#page .stat,.unit,#page .timeline .dot{animation:none;box-shadow:0 0 14px rgba(255,140,40,.35)}
+  #page .hero h1,.opened #page .hero h1{text-shadow:0 0 14px rgba(255,90,40,.8)}
+  #page .hero h1{animation:none}
+  .opened #page .hero h1{animation:rise .9s .12s both}
+  #page .year{filter:none}
+  .btn.solid,#page .sec-head::after{animation:none}
+}
