@@ -263,7 +263,7 @@ body {
 /* hai đèn lồng đung đưa */
 #page .hero::before,
 #page .hero::after {
-  content: "福";
+  content: "Tết";
   position: absolute;
   top: 30px;
   right: 6px;
