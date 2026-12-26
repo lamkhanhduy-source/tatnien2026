@@ -11,16 +11,16 @@
 :root {
   color-scheme: dark;            /* báo trình duyệt: giao diện tối (ô nhập, thanh cuộn) */
 
-  --ink: #16060a;                /* nền trang: đen ánh đỏ rượu */
-  --wine: #2a0a12;               /* nền các khung nổi */
-  --crimson: #8e1f31;            /* đỏ chủ đạo (phong bì, con dấu) */
-  --gold: #d8b46e;               /* vàng nhấn chính */
-  --champagne: #f3e4c2;          /* vàng nhạt cho tiêu đề, giấy thư */
-  --text: #f2e8d5;               /* chữ nội dung */
-  --muted: #bfa98c;              /* chữ phụ, mờ hơn */
-  --line: rgba(216, 180, 110, .32); /* đường viền vàng mảnh */
+  --ink: #1c0308;                /* nền trang: đen ánh đỏ rượu */
+  --wine: #42060f;               /* nền các khung nổi */
+  --crimson: #d3142c;            /* đỏ chủ đạo (phong bì, con dấu) */
+  --gold: #ffc94a;               /* vàng nhấn chính */
+  --champagne: #fff0c2;          /* vàng nhạt cho tiêu đề, giấy thư */
+  --text: #fff3e2;               /* chữ nội dung */
+  --muted: #e0b49a;              /* chữ phụ, mờ hơn */
+  --line: rgba(255, 201, 74, .32); /* đường viền vàng mảnh */
 
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;           /* tiêu đề */
+  --font-display: "Chakra Petch", "Times New Roman", serif;           /* tiêu đề */
   --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif; /* nội dung */
 }
 
@@ -37,8 +37,8 @@ body {
   line-height: 1.65;
   /* Hai quầng sáng: đỏ ở trên đỉnh, vàng nhạt bên phải, tạo chiều sâu */
   background-image:
-    radial-gradient(120% 60% at 50% -10%, rgba(142, 31, 49, .55), transparent 60%),
-    radial-gradient(80% 40% at 100% 40%, rgba(216, 180, 110, .06), transparent 70%);
+    radial-gradient(120% 60% at 50% -10%, rgba(211, 20, 44, .55), transparent 60%),
+    radial-gradient(80% 40% at 100% 40%, rgba(255, 201, 74, .06), transparent 70%);
   /* Chừa chỗ tai thỏ / thanh home trên điện thoại (0 trên máy tính) */
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -115,9 +115,9 @@ a { color: var(--gold); }
   transition: background .2s, color .2s, transform .2s;
   min-height: 44px;              /* đủ lớn để chạm bằng ngón tay */
 }
-.btn:hover { background: rgba(216, 180, 110, .12); }
+.btn:hover { background: rgba(255, 201, 74, .12); }
 /* Nút chính: nền vàng đặc */
-.btn.solid { background: linear-gradient(180deg, #e4c37f, #c29a52); color: #3a0d14; border-color: transparent; font-weight: 600; }
+.btn.solid { background: linear-gradient(180deg, #ffd86b, #f0a81e); color: #4a0410; border-color: transparent; font-weight: 600; }
 .btn.solid:hover { background: linear-gradient(180deg, #efd091, #cfa75d); }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
 .btn svg { width: 16px; height: 16px; flex: none; }

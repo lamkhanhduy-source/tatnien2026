@@ -14,7 +14,7 @@
   width: 52px; height: 52px; border-radius: 50%;
   cursor: pointer; display: grid; place-items: center;
   border: 1px solid var(--gold); color: var(--gold);
-  background: rgba(42, 10, 18, .92);
+  background: rgba(66, 6, 15, .92);
   box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
   transition: transform .2s, background .2s;
 }

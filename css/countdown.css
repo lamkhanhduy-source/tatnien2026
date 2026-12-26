@@ -42,7 +42,7 @@
 }
 /* Số năm tô gradient vàng giống chữ "2026" ở thư mời */
 .cd-year {
-  background: linear-gradient(180deg, #f6e2ac 0%, #d8b46e 45%, #a97e36 100%);
+  background: linear-gradient(180deg, #f6e2ac 0%, #ffc94a 45%, #d98c12 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
@@ -53,7 +53,7 @@
   width: min(100%, 1100px);
 }
 .cd-unit {
-  background: linear-gradient(180deg, rgba(142, 31, 49, .35), rgba(42, 10, 18, .7));
+  background: linear-gradient(180deg, rgba(211, 20, 44, .35), rgba(66, 6, 15, .7));
   border: 1px solid var(--line); border-radius: clamp(10px, 1.6vw, 18px);
   padding: clamp(14px, 3vh, 34px) 4px clamp(10px, 2vh, 22px);
   min-width: 0;                                  /* cho phép ô co lại, không làm tràn trang */
@@ -65,7 +65,7 @@
   font-size: clamp(40px, min(14vw, 24vh), 200px);
   color: var(--champagne);
   font-variant-numeric: tabular-nums;            /* các chữ số rộng bằng nhau -> số không "nhảy" */
-  text-shadow: 0 0 40px rgba(216, 180, 110, .25);
+  text-shadow: 0 0 40px rgba(255, 201, 74, .25);
 }
 .cd-unit span {
   display: block; margin-top: clamp(6px, 1.2vh, 14px);

@@ -72,7 +72,7 @@
         var alpha = d.base * (0.55 + 0.45 * Math.sin(d.phase));
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(216,180,110," + alpha.toFixed(3) + ")"; // vàng của giao diện (--gold)
+        ctx.fillStyle = "rgba(255, 201, 74," + alpha.toFixed(3) + ")"; // vàng của giao diện (--gold)
         ctx.fill();
       }
     }

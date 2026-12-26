@@ -111,14 +111,14 @@
       try { logoUrl = new URL(brand.logo, b).href; } catch (e) { logoUrl = ""; }
     }
 
-    var hello = name ? "Kính gửi <b style=\"color:#f3e4c2;\">" + esc(name) + "</b>," : "Kính gửi bạn,";
+    var hello = name ? "Kính gửi <b style=\"color:#fff0c2;\">" + esc(name) + "</b>," : "Kính gửi bạn,";
     var sign = esc(brand.name || C.groupName);
 
     // Một dòng thông tin: nhãn vàng bên trái, giá trị bên phải
     function row(label, value) {
       return '<tr>' +
-        '<td width="96" valign="top" style="padding:10px 0;border-top:1px solid #5a4425;font:600 11px Arial,Helvetica,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#d8b46e;">' + label + '</td>' +
-        '<td valign="top" style="padding:10px 0;border-top:1px solid #5a4425;font:16px/1.4 Georgia,\'Times New Roman\',serif;color:#f3e4c2;">' + esc(value) + '</td>' +
+        '<td width="96" valign="top" style="padding:10px 0;border-top:1px solid #5a4425;font:600 11px Arial,Helvetica,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffc94a;">' + label + '</td>' +
+        '<td valign="top" style="padding:10px 0;border-top:1px solid #5a4425;font:16px/1.4 Georgia,\'Times New Roman\',serif;color:#fff0c2;">' + esc(value) + '</td>' +
         '</tr>';
     }
 
@@ -127,27 +127,27 @@
       '<html lang="vi"><head><meta charset="utf-8">',
       '<meta name="viewport" content="width=device-width,initial-scale=1">',
       '<title>' + esc(subject()) + '</title></head>',
-      '<body style="margin:0;padding:0;background:#16060a;">',
+      '<body style="margin:0;padding:0;background:#1c0308;">',
 
       // Lớp ngoài: nền đỏ rượu phủ toàn thư, căn giữa
-      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#16060a" style="background:#16060a;">',
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1c0308" style="background:#1c0308;">',
       '<tr><td align="center" style="padding:24px 12px;">',
 
       // Lớp trong: thiệp rộng tối đa 600px (chuẩn cho email), co lại trên điện thoại
-      '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#2a0a12" style="width:100%;max-width:600px;background:#2a0a12;border:1px solid #8a6d3b;border-radius:12px;">',
+      '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#42060f" style="width:100%;max-width:600px;background:#42060f;border:1px solid #8a6d3b;border-radius:12px;">',
 
       // Logo (nếu có) + nhãn "THƯ MỜI"
       '<tr><td align="center" style="padding:32px 28px 4px;">',
       logoUrl ? '<img src="' + esc(logoUrl) + '" alt="Logo" width="84" style="display:block;margin:0 auto 14px;height:auto;border:0;">' : '',
-      '<div style="font:600 11px Arial,Helvetica,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#d8b46e;">Thư mời</div>',
+      '<div style="font:600 11px Arial,Helvetica,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#ffc94a;">Thư mời</div>',
       '</td></tr>',
 
       // Tiêu đề
-      '<tr><td align="center" style="padding:8px 28px 0;font:bold 34px/1.15 Georgia,\'Times New Roman\',serif;letter-spacing:3px;color:#f3e4c2;">TIỆC TẤT NIÊN 2026</td></tr>',
-      '<tr><td align="center" style="padding:8px 28px 0;font:13px Arial,Helvetica,sans-serif;letter-spacing:2px;color:#d8b46e;">' + sign + '</td></tr>',
+      '<tr><td align="center" style="padding:8px 28px 0;font:bold 34px/1.15 Georgia,\'Times New Roman\',serif;letter-spacing:3px;color:#fff0c2;">TIỆC TẤT NIÊN 2026</td></tr>',
+      '<tr><td align="center" style="padding:8px 28px 0;font:13px Arial,Helvetica,sans-serif;letter-spacing:2px;color:#ffc94a;">' + sign + '</td></tr>',
 
       // Lời chào + lời mời
-      '<tr><td style="padding:26px 32px 0;font:15px/1.65 Arial,Helvetica,sans-serif;color:#f2e8d5;">',
+      '<tr><td style="padding:26px 32px 0;font:15px/1.65 Arial,Helvetica,sans-serif;color:#fff3e2;">',
       hello + '<br><br>Trân trọng kính mời bạn cùng quây quần, nâng ly và đón năm mới trong đêm tiệc cuối năm của chúng ta.',
       '</td></tr>',
 
@@ -160,18 +160,18 @@
       // Nút bấm (kiểu "bulletproof": nền nằm ở thẻ td nên Outlook cũng hiển thị đúng)
       '<tr><td align="center" style="padding:30px 32px 8px;">',
       '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>',
-      '<td align="center" bgcolor="#d8b46e" style="border-radius:999px;background:#d8b46e;">',
-      '<a href="' + esc(link) + '" target="_blank" style="display:inline-block;padding:15px 34px;font:bold 14px Arial,Helvetica,sans-serif;letter-spacing:1px;text-transform:uppercase;text-decoration:none;color:#3a0d14;">Mở thư mời và xác nhận</a>',
+      '<td align="center" bgcolor="#ffc94a" style="border-radius:999px;background:#ffc94a;">',
+      '<a href="' + esc(link) + '" target="_blank" style="display:inline-block;padding:15px 34px;font:bold 14px Arial,Helvetica,sans-serif;letter-spacing:1px;text-transform:uppercase;text-decoration:none;color:#4a0410;">Mở thư mời và xác nhận</a>',
       '</td></tr></table></td></tr>',
 
       // Dự phòng: nếu nút không bấm được thì chép link
-      '<tr><td align="center" style="padding:8px 32px 0;font:12px/1.6 Arial,Helvetica,sans-serif;color:#bfa98c;">',
+      '<tr><td align="center" style="padding:8px 32px 0;font:12px/1.6 Arial,Helvetica,sans-serif;color:#e0b49a;">',
       'Nếu nút không bấm được, hãy chép đường link sau vào trình duyệt:<br>',
-      '<a href="' + esc(link) + '" target="_blank" style="color:#d8b46e;word-break:break-all;">' + esc(link) + '</a>',
+      '<a href="' + esc(link) + '" target="_blank" style="color:#ffc94a;word-break:break-all;">' + esc(link) + '</a>',
       '</td></tr>',
 
       // Lời kết
-      '<tr><td align="center" style="padding:26px 32px 32px;font:italic 20px Georgia,\'Times New Roman\',serif;color:#f3e4c2;">Rất mong được gặp bạn</td></tr>',
+      '<tr><td align="center" style="padding:26px 32px 32px;font:italic 20px Georgia,\'Times New Roman\',serif;color:#fff0c2;">Rất mong được gặp bạn</td></tr>',
 
       '</table>',
       '</td></tr></table>',

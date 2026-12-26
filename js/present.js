@@ -168,12 +168,12 @@
   // (Giống bảng màu ở content.js, chép lại ở đây vì content.js không được sửa
   //  và chỉ dùng cho thư mời.)
   var PALETTES = [
-    ["#7a1627", "#2a0a12", "#d8b46e"],
-    ["#3a0d14", "#8e1f31", "#f3e4c2"],
-    ["#5a1220", "#16060a", "#c19a4f"],
-    ["#8e1f31", "#3a0d14", "#e4c37f"],
-    ["#2a0a12", "#6f1424", "#d8b46e"],
-    ["#a02438", "#2a0a12", "#f3e4c2"]
+    ["#7a1627", "#42060f", "#ffc94a"],
+    ["#4a0410", "#d3142c", "#fff0c2"],
+    ["#800a1c", "#1c0308", "#eaa92c"],
+    ["#d3142c", "#4a0410", "#ffd86b"],
+    ["#42060f", "#6f1424", "#ffc94a"],
+    ["#a02438", "#42060f", "#fff0c2"]
   ];
 
   function buildGallery() {
@@ -375,7 +375,7 @@
       $("prQr").innerHTML =
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size + '" shape-rendering="crispEdges">' +
         '<rect width="' + size + '" height="' + size + '" fill="#ffffff"/>' +
-        '<path d="' + d + '" fill="#16060a"/></svg>';
+        '<path d="' + d + '" fill="#1c0308"/></svg>';
       $("prQrUrl").textContent = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
       $("prQrBox").hidden = false;
     } catch (e) { /* đường link quá dài cho mã QR: bỏ qua, không hiện mã */ }

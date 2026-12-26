@@ -36,7 +36,7 @@
   }
 
   // Bảng màu nền cho ảnh đại diện tròn (tông vàng/hồng ấm hợp giao diện).
-  var AVATAR_COLORS = ["#d8b46e", "#e4c37f", "#f3e4c2", "#c9857f", "#e0a96d"];
+  var AVATAR_COLORS = ["#ffc94a", "#ffd86b", "#fff0c2", "#c9857f", "#e0a96d"];
 
   /**
    * Chọn màu ảnh đại diện từ id người dùng.

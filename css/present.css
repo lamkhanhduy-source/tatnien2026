@@ -58,9 +58,9 @@ html, body { height: 100%; overflow: hidden; }
 .pr-year {
   font-family: var(--font-display); font-weight: 700; line-height: .9;
   font-size: 11em; letter-spacing: .02em;
-  background: linear-gradient(180deg, #f6e2ac 0%, #d8b46e 45%, #a97e36 100%);
+  background: linear-gradient(180deg, #f6e2ac 0%, #ffc94a 45%, #d98c12 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 .06em .25em rgba(216, 180, 110, .22));
+  filter: drop-shadow(0 .06em .25em rgba(255, 201, 74, .22));
 }
 .pr-welcome { max-width: 30em; font-size: 1.3em; font-weight: 300; line-height: 1.5; }
 .pr-meta {
@@ -86,15 +86,15 @@ html, body { height: 100%; overflow: hidden; }
   position: relative;
   display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: .9em; align-items: start;
   padding: 1em 1.2em; border: 1px solid var(--line); border-radius: .8em;
-  background: linear-gradient(180deg, rgba(58, 13, 22, .55), rgba(30, 8, 14, .7));
+  background: linear-gradient(180deg, rgba(100, 6, 20, .55), rgba(44, 3, 10, .7));
   transition: background .5s, border-color .5s, box-shadow .5s;
 }
 .pr-program time { font-family: var(--font-display); font-size: 2em; font-weight: 600; line-height: 1.05; color: var(--champagne); font-variant-numeric: tabular-nums; }
 .pr-program h3 { font-size: 1.5em; margin-bottom: .1em; }
 .pr-program p { color: var(--muted); font-size: .9em; line-height: 1.45; }
 /* Nhãn "Đang diễn ra" ẩn mặc định, chỉ hiện ở mục .now */
-.pr-now { display: none; position: absolute; top: .7em; right: .9em; font-size: .5em; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: #3a0d14; background: linear-gradient(180deg, #e4c37f, #c29a52); padding: .35em .9em; border-radius: 999px; }
-.pr-program li.now { border-color: var(--gold); background: linear-gradient(180deg, rgba(142, 31, 49, .55), rgba(58, 13, 22, .8)); box-shadow: 0 0 2.4em rgba(216, 180, 110, .18); }
+.pr-now { display: none; position: absolute; top: .7em; right: .9em; font-size: .5em; letter-spacing: .2em; text-transform: uppercase; font-weight: 600; color: #4a0410; background: linear-gradient(180deg, #ffd86b, #f0a81e); padding: .35em .9em; border-radius: 999px; }
+.pr-program li.now { border-color: var(--gold); background: linear-gradient(180deg, rgba(211, 20, 44, .55), rgba(100, 6, 20, .8)); box-shadow: 0 0 2.4em rgba(255, 201, 74, .18); }
 .pr-program li.now .pr-now { display: block; }
 /* Nhiều mục: thu nhỏ để vừa một màn (dense: >6 mục, xdense: >8 mục thì bỏ phần mô tả) */
 .pr-program.dense li { padding: .7em 1em; }
@@ -118,8 +118,8 @@ html, body { height: 100%; overflow: hidden; }
 .pr-tile::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(16, 4, 8, .75) 0%, transparent 28%),
-    linear-gradient(0deg, rgba(16, 4, 8, .88) 0%, transparent 42%);
+    linear-gradient(180deg, rgba(22, 2, 6, .75) 0%, transparent 28%),
+    linear-gradient(0deg, rgba(22, 2, 6, .88) 0%, transparent 42%);
 }
 .pr-cap { position: absolute; left: 6em; bottom: 6.5em; z-index: 1; display: flex; flex-direction: column; gap: .2em; text-align: left; max-width: 70%; }
 .pr-cap small { font-size: .7em; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
@@ -140,9 +140,9 @@ html, body { height: 100%; overflow: hidden; }
   display: flex; flex-direction: column; justify-content: center; gap: 1.1em;
   min-height: 19em; padding: 2.4em 3em;
   border: 1px solid var(--line); border-radius: 1em;
-  background: linear-gradient(180deg, rgba(58, 13, 22, .75), rgba(30, 8, 14, .85));
+  background: linear-gradient(180deg, rgba(100, 6, 20, .75), rgba(44, 3, 10, .85));
 }
-.pr-qmark { position: absolute; top: -.05em; left: .25em; font-family: var(--font-display); font-size: 9em; line-height: 1; color: rgba(216, 180, 110, .16); pointer-events: none; }
+.pr-qmark { position: absolute; top: -.05em; left: .25em; font-family: var(--font-display); font-size: 9em; line-height: 1; color: rgba(255, 201, 74, .16); pointer-events: none; }
 .pr-qtext { position: relative; font-family: var(--font-display); font-weight: 600; color: var(--champagne); line-height: 1.25; white-space: pre-wrap; overflow-wrap: anywhere; transition: opacity .38s ease; }
 /* Cỡ chữ theo độ dài lời chúc (present.js đặt data-size) */
 .pr-quote[data-size="lg"] .pr-qtext { font-size: 3.1em; }
@@ -161,7 +161,7 @@ html, body { height: 100%; overflow: hidden; }
 
 .pr-side { display: flex; flex-direction: column; gap: 1.2em; justify-content: center; min-width: 0; }
 .pr-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6em; }
-.pr-stat { text-align: center; padding: .8em .2em; border: 1px solid var(--line); border-radius: .7em; background: rgba(16, 4, 8, .45); min-width: 0; }
+.pr-stat { text-align: center; padding: .8em .2em; border: 1px solid var(--line); border-radius: .7em; background: rgba(22, 2, 6, .45); min-width: 0; }
 .pr-stat b { display: block; font-family: var(--font-display); font-size: 2.6em; line-height: 1; color: var(--champagne); font-variant-numeric: tabular-nums; }
 .pr-stat span { display: block; margin-top: .4em; font-size: .5em; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 /* Số vừa thay đổi: nhấp nháy vàng một lần */
@@ -192,7 +192,7 @@ html, body { height: 100%; overflow: hidden; }
   max-width: 28em; padding: 1em 1.4em;
   display: flex; flex-direction: column; gap: .25em;
   border: 1px solid var(--gold); border-radius: .8em;
-  background: rgba(42, 10, 18, .94); box-shadow: 0 .6em 2em rgba(0, 0, 0, .5);
+  background: rgba(66, 6, 15, .94); box-shadow: 0 .6em 2em rgba(0, 0, 0, .5);
   animation: prToast .6s cubic-bezier(.2, .7, .2, 1) both;
 }
 .pr-toast b { color: var(--gold); font-size: 1.1em; overflow-wrap: anywhere; }
@@ -206,7 +206,7 @@ html, body { height: 100%; overflow: hidden; }
   /* Cỡ chữ gốc của deck nhân 0.7 (nhãn này nằm ngoài .deck nên tự tính lại) */
   font-size: calc(min(1.25vw, 2.22vh) * .7);
   padding: .4em 1.1em; border-radius: 999px; border: 1px solid var(--gold);
-  background: rgba(42, 10, 18, .9); color: var(--gold);
+  background: rgba(66, 6, 15, .9); color: var(--gold);
   letter-spacing: .2em; text-transform: uppercase;
 }
 
@@ -216,7 +216,7 @@ html, body { height: 100%; overflow: hidden; }
   font-size: min(1.25vw, 2.22vh);
   display: flex; align-items: center; justify-content: space-between; gap: 1.5em;
   padding: 1.6em max(2em, env(safe-area-inset-right, 0px)) calc(1em + env(safe-area-inset-bottom, 0px)) max(2em, env(safe-area-inset-left, 0px));
-  background: linear-gradient(0deg, rgba(16, 4, 8, .92), transparent);
+  background: linear-gradient(0deg, rgba(22, 2, 6, .92), transparent);
   transition: opacity .5s ease;
 }
 /* Sau 3.5 giây không thao tác: ẩn thanh và con trỏ chuột cho màn chiếu sạch */
@@ -230,18 +230,18 @@ html, body { height: 100%; overflow: hidden; }
 .pr-ctrl { display: flex; gap: .5em; }
 .pr-btn {
   appearance: none; cursor: pointer; font: 500 .7em/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase;
-  color: var(--gold); background: rgba(42, 10, 18, .7);
+  color: var(--gold); background: rgba(66, 6, 15, .7);
   border: 1px solid var(--line); border-radius: 999px; padding: .8em 1.4em; min-height: 2.6em;
   transition: background .2s;
 }
-.pr-btn:hover { background: rgba(216, 180, 110, .15); }
+.pr-btn:hover { background: rgba(255, 201, 74, .15); }
 /* Hai nút mũi tên: chữ to hơn */
 #bPrev, #bNext { font-size: 1.1em; padding: .3em 1em; }
 
 /* Vạch tiến độ mảnh sát đáy màn hình: chạy đầy dần trong thời lượng của slide hiện tại
    (present.js gán animation "prFill" với thời lượng đúng của từng slide).
    Nằm ngoài .pr-bar nên luôn hiện, kể cả khi thanh điều khiển đã tự ẩn. */
-.pr-progress { position: fixed; z-index: 31; left: 0; right: 0; bottom: 0; height: .3vh; min-height: 2px; background: rgba(216, 180, 110, .15); }
+.pr-progress { position: fixed; z-index: 31; left: 0; right: 0; bottom: 0; height: .3vh; min-height: 2px; background: rgba(255, 201, 74, .15); }
 .pr-progress i { display: block; height: 100%; background: var(--gold); transform-origin: left; transform: scaleX(0); }
 @keyframes prFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 

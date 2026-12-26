@@ -22,9 +22,9 @@
 .year {
   font-family: var(--font-display); font-weight: 700; line-height: .9;
   font-size: clamp(96px, 32vw, 168px); letter-spacing: .02em;
-  background: linear-gradient(180deg, #f6e2ac 0%, #d8b46e 45%, #a97e36 100%);
+  background: linear-gradient(180deg, #f6e2ac 0%, #ffc94a 45%, #d98c12 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 6px 24px rgba(216, 180, 110, .22)); /* quầng sáng vàng */
+  filter: drop-shadow(0 6px 24px rgba(255, 201, 74, .22)); /* quầng sáng vàng */
 }
 .hero p.welcome { max-width: 34ch; color: var(--text); font-size: 16px; font-weight: 300; }
 .hero .signoff { font-family: var(--font-display); font-style: italic; font-size: 20px; color: var(--champagne); }
@@ -42,7 +42,7 @@
 /* ---------- ĐẾM NGƯỢC ---------- */
 .count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; } /* 4 ô đều nhau */
 .unit {
-  background: linear-gradient(180deg, rgba(142, 31, 49, .35), rgba(42, 10, 18, .7));
+  background: linear-gradient(180deg, rgba(211, 20, 44, .35), rgba(66, 6, 15, .7));
   border: 1px solid var(--line); border-radius: 10px;
   padding: 16px 4px 12px; text-align: center;
   min-width: 0;                          /* cho phép ô co lại, không làm tràn trang */
@@ -59,11 +59,11 @@
 /* ---------- KHUNG NỔI (panel) + DANH SÁCH THÔNG TIN (facts) ---------- */
 .panel {
   position: relative;
-  background: linear-gradient(180deg, rgba(58, 13, 22, .75), rgba(30, 8, 14, .85));
+  background: linear-gradient(180deg, rgba(100, 6, 20, .75), rgba(44, 3, 10, .85));
   border: 1px solid var(--line); border-radius: 14px; padding: 26px 22px;
 }
 /* Viền mảnh thứ hai bên trong, tạo cảm giác khung thiệp */
-.panel::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(216, 180, 110, .14); border-radius: 9px; pointer-events: none; }
+.panel::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(255, 201, 74, .14); border-radius: 9px; pointer-events: none; }
 
 .facts { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 .facts li {
@@ -106,7 +106,7 @@
 /* Chú thích đè lên đáy ảnh, nền mờ dần để chữ dễ đọc */
 .tile figcaption {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 14px 12px;
-  background: linear-gradient(180deg, transparent, rgba(16, 4, 8, .88));
+  background: linear-gradient(180deg, transparent, rgba(22, 2, 6, .88));
   display: flex; flex-direction: column; gap: 2px;
 }
 .tile figcaption small { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
