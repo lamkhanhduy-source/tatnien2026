@@ -549,3 +549,6 @@ body {
 .dress-colors div:nth-child(4) {
   grid-column: 2;
 }
+.dress-colors {
+  grid-template-columns: repeat(2, 1fr);
+}
