@@ -70,6 +70,17 @@
     <section class="t-panel" aria-labelledby="t-h3">
       <h2 id="t-h3"><span class="t-step">3</span> Link và thư cho từng khách</h2>
       <p class="t-note" id="resultNote" role="status"></p>
+
+      <!-- Gửi mail hàng loạt -->
+      <label class="t-label" for="mailUrl">Link Apps Script (xem gui-mail.gs)</label>
+      <input class="t-input" type="text" id="mailUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+      <label class="t-label" for="mailKey">Mật khẩu gửi</label>
+      <input class="t-input" type="password" id="mailKey" autocomplete="off">
+      <div class="t-row t-send">
+        <label><input type="checkbox" class="t-tick" id="chkAll"> Chọn tất cả</label>
+        <button class="btn solid" id="btnSend" type="button" disabled>Gửi mail cho 0 người</button>
+      </div>
+      <p class="t-note" id="sendStatus" role="status"></p>
       <ul class="t-list" id="results"></ul>
     </section>
 

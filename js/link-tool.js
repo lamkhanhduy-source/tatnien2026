@@ -9,7 +9,7 @@
      5. Xuất CSV              tải bảng Tên, Email, Link
      6. Khởi động
 
-   Toàn bộ chạy trên máy người dùng: danh sách khách không gửi đi đâu.
+   Toàn bộ chạy trên máy người dùng: danh sách chỉ gửi tới Apps Script của bạn khi bấm Gửi mail.
    ===================================================================== */
 (function () {
   "use strict";
@@ -144,6 +144,68 @@
   }
 
   /* ===================================================================
+     GỬI MAIL HÀNG LOẠT (qua Google Apps Script, xem gui-mail.gs)
+     =================================================================== */
+  var SENT_KEY = "tet2026.tool.sent", URL_KEY = "tet2026.tool.mailUrl";
+  var picked = {}, status = {}, sending = false, sent = {};
+  try { sent = JSON.parse(localStorage.getItem(SENT_KEY) || "{}"); } catch (e) {}
+  function idOf(g) { return g.email.toLowerCase(); }
+
+  function chosen() {                       // người được tick, mỗi email chỉ một lần
+    var seen = {};
+    return guests.filter(function (g) {
+      var id = idOf(g);
+      if (!id || !picked[id] || seen[id]) return false;
+      return (seen[id] = true);
+    });
+  }
+  function updateSend() {
+    var n = chosen().length;
+    var all = guests.filter(function (g) { return g.email; });
+    var total = Object.keys(all.reduce(function (o, g) { o[idOf(g)] = 1; return o; }, {})).length;
+    $("btnSend").textContent = "Gửi mail cho " + n + " người";
+    $("btnSend").disabled = sending || !n;
+    $("chkAll").disabled = sending || !total;
+    $("chkAll").checked = total > 0 && n === total;
+    $("chkAll").indeterminate = n > 0 && n < total;
+  }
+
+  function sendAll() {
+    var list = chosen(), base = E.normalizeBase($("baseUrl").value);
+    var url = $("mailUrl").value.trim(), key = $("mailKey").value, out = $("sendStatus");
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)) { out.textContent = "Hãy dán link Apps Script (kết thúc bằng /exec)."; return; }
+    if (!key) { out.textContent = "Hãy nhập mật khẩu gửi."; return; }
+    if (!/^https:\/\//.test(base)) { out.textContent = "Địa chỉ thư mời ở bước 1 phải bắt đầu bằng https://"; return; }
+    var again = list.filter(function (g) { return sent[idOf(g)]; }).length;
+    if (!window.confirm("Gửi thư cho " + list.length + " người?" + (again ? "\nCó " + again + " người ĐÃ được gửi trước đó, họ sẽ nhận thêm một thư." : ""))) return;
+
+    var i = 0, ok = 0;
+    sending = true; render();
+    function done(msg) { sending = false; render(); out.textContent = msg; }
+    (function one() {
+      if (i >= list.length) return done("Xong: đã gửi " + ok + "/" + list.length + " thư.");
+      var g = list[i++], id = idOf(g), link = E.linkFor(base, g.name);
+      out.textContent = "Đang gửi " + i + "/" + list.length + ": " + g.email;
+      fetch(url, { method: "POST", body: JSON.stringify({
+        key: key, to: g.email, subject: E.subject(),
+        text: E.text(g.name, link), html: E.html(g.name, link, base)
+      }) }).then(function (r) { return r.json(); }).then(function (r) {
+        if (r.ok) {
+          ok++; sent[id] = true; picked[id] = false; status[id] = "";
+          try { localStorage.setItem(SENT_KEY, JSON.stringify(sent)); } catch (e) {}
+        } else {
+          status[id] = "Lỗi: " + r.error;
+          if (r.stop) return done("Đã dừng. " + r.error + ". Đã gửi " + ok + " thư.");
+        }
+        render(); one();
+      }).catch(function () {
+        status[id] = "Chưa rõ kết quả";
+        done("Mất kết nối, đã dừng. Kiểm tra mục Thư đã gửi trong Gmail trước khi gửi lại.");
+      });
+    })();
+  }
+
+  /* ===================================================================
      4. VẼ DANH SÁCH KHÁCH
      =================================================================== */
 
@@ -181,6 +243,25 @@
     mail.textContent = guest.email || "chưa có email";
     if (!guest.email) mail.className = "t-missing";
     who.append(name, mail);
+
+    // Ô tick chọn người nhận + trạng thái đã gửi
+    if (guest.email) {
+      var id = idOf(guest);
+      var tick = document.createElement("input");
+      tick.type = "checkbox";
+      tick.className = "t-tick";
+      tick.checked = !!picked[id];
+      tick.disabled = sending;
+      tick.setAttribute("aria-label", "Chọn gửi cho " + (guest.name || guest.email));
+      tick.addEventListener("change", function () { picked[id] = tick.checked; render(); });
+      who.prepend(tick);
+      var st = status[id] || (sent[id] ? "✓ Đã gửi" : "");
+      if (st) {
+        var badge = document.createElement("em");
+        badge.textContent = st;
+        who.append(badge);
+      }
+    }
     li.append(who);
 
     // Ô link riêng (chỉ đọc; bấm vào là bôi đen toàn bộ để chép tay được)
@@ -259,6 +340,7 @@
 
     if (openPreview >= n) openPreview = -1;
     guests.forEach(function (g, i) { list.append(buildGuest(g, i, base)); });
+    updateSend();
   }
 
   /* ===================================================================
@@ -313,6 +395,14 @@
 
     $("btnSample").addEventListener("click", function () { $("guests").value = SAMPLE; refresh(); });
     $("btnCsv").addEventListener("click", downloadCsv);
+
+    $("mailUrl").value = (function () { try { return localStorage.getItem(URL_KEY) || ""; } catch (e) { return ""; } })();
+    $("mailUrl").addEventListener("input", function () { try { localStorage.setItem(URL_KEY, $("mailUrl").value); } catch (e) {} });
+    $("chkAll").addEventListener("change", function () {
+      guests.forEach(function (g) { if (g.email) picked[idOf(g)] = $("chkAll").checked; });
+      render();
+    });
+    $("btnSend").addEventListener("click", sendAll);
 
     refresh();
   }

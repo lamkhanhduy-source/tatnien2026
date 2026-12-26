@@ -67,3 +67,9 @@ textarea.t-input { resize: vertical; min-height: 140px; }
 /* ---------- Liên kết các trang ---------- */
 .t-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; }
 .t-links a { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+
+/* ---- Gửi mail hàng loạt ---- */
+.t-tick{width:20px;height:20px;margin-right:8px;vertical-align:middle;accent-color:#ffc94a;cursor:pointer}
+.t-who em{font-style:normal;color:#ffd35a;margin-left:8px;font-size:13px}
+.t-send{align-items:center;gap:16px;margin-top:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
