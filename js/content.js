@@ -121,11 +121,7 @@
 
       if (item.src) {
         // Ảnh thật. loading="lazy": chỉ tải khi sắp cuộn tới -> trang nhẹ hơn.
-        var img = document.createElement("img");
-        img.src = item.src;
-        img.alt = item.cap;
-        img.loading = "lazy";
-        fig.append(img);
+        TetApp.utils.photos(fig, item.src, item.cap);
       } else {
         // Nền màu: hai quầng sáng + gradient chéo, vị trí khác nhau cho mỗi ô.
         var p = PALETTES[i % PALETTES.length], a = p[0], b = p[1], c = p[2];

@@ -187,10 +187,7 @@
       tile.className = "pr-tile";
 
       if (item.src) {
-        var img = document.createElement("img");
-        img.src = item.src;
-        img.alt = item.cap;
-        tile.append(img);
+        TetApp.utils.photos(tile, item.src, item.cap);
       } else {
         // Chưa có ảnh: nền màu trang trí (hai quầng sáng + gradient chéo)
         var p = PALETTES[i % PALETTES.length], a = p[0], b = p[1], c = p[2];

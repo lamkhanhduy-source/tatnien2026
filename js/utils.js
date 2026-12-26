@@ -60,3 +60,31 @@
     ago: ago, colorFor: colorFor, randomId: randomId
   };
 })();
+
+/* Một ô nhiều ảnh: src là chuỗi (1 ảnh) hoặc mảng (nhiều ảnh tự chuyển).
+   Ảnh sai tên / chưa có sẽ được bỏ qua. */
+TetApp.utils.photos = function (box, src, alt) {
+  box.style.background = "linear-gradient(155deg,#7a1627,#42060f)";   // nền khi chưa có ảnh
+  var imgs = [], cur = null;
+  function show(img) {
+    imgs.forEach(function (im) { im.style.opacity = im === img ? 1 : 0; });
+    cur = img;
+  }
+  function next() {
+    var ok = imgs.filter(function (im) { return im.complete && im.naturalWidth; });
+    if (ok.length) show(ok[(ok.indexOf(cur) + 1) % ok.length]);
+  }
+  [].concat(src).forEach(function (s) {
+    var img = document.createElement("img");
+    img.alt = alt;
+    img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s";
+    img.onload = function () { if (!cur) show(img); };
+    img.onerror = function () { img.remove(); };
+    img.src = s;
+    imgs.push(img);
+    box.append(img);
+  });
+  if (imgs.length < 2) return;
+  setInterval(next, 3000);                 // đổi ảnh sau mỗi 3 giây
+  box.addEventListener("click", next);     // chạm để đổi ngay
+};

@@ -54,12 +54,12 @@ TetApp.CONFIG = {
      Để src là "" thì trang hiện nền màu trang trí thay cho ảnh.
      Ô đầu tiên được hiển thị lớn gấp đôi. */
   gallery: [
-    { label: "Tháng 1 – 2", cap: "Khởi động đầu năm",  src: "" },
-    { label: "Tháng 4",     cap: "Chuyến đi gắn kết",  src: "" },
-    { label: "Tháng 6",     cap: "Giữa năm bứt tốc",   src: "" },
-    { label: "Tháng 8",     cap: "Ngày hội chung",     src: "" },
-    { label: "Tháng 10",    cap: "Tăng tốc về đích",   src: "" },
-    { label: "Tháng 12",    cap: "Tổng kết năm",       src: "" }
+    { label: "Tháng 1 – 2", cap: "Khởi động đầu năm",  src: ["Anh/khoi-dong-dau-nam1.jpg", "Anh/khoi-dong-dau-nam2.jpg", "Anh/khoi-dong-dau-nam3.jpg"] },
+    { label: "Tháng 3 - 4",     cap: "Chuyến đi gắn kết",  src: ["Anh/chuyen-di-gan-ket1.jpg", "Anh/chuyen-di-gan-ket2.jpg", "Anh/chuyen-di-gan-ket3.jpg"] },
+    { label: "Tháng 5 - 6",     cap: "Giữa năm bứt tốc",   src: ["Anh/giua-nam-but-toc1.jpg", "Anh/giua-nam-but-toc2.jpg", "Anh/giua-nam-but-toc3.jpg"] },
+    { label: "Tháng 7 - 8",     cap: "Ngày hội chung",     src: ["Anh/ngay-hoi-chung1.jpg", "Anh/ngay-hoi-chung2.jpg", "Anh/ngay-hoi-chung3.jpg"] },
+    { label: "Tháng 9 - 10",    cap: "Tăng tốc về đích",   src: ["Anh/tang-toc-ve-dich1.jpg", "Anh/tang-toc-ve-dich2.jpg", "Anh/tang-toc-ve-dich3.jpg"] },
+    { label: "Tháng 11 - 12",    cap: "Tổng kết năm",       src: ["Anh/tong-ket-nam1.jpg", "Anh/tong-ket-nam2.jpg", "Anh/tong-ket-nam3.jpg"] }
   ],
 
   /* ---------- 4. NƠI LƯU DỮ LIỆU RSVP + LỜI CHÚC ----------
