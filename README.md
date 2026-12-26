@@ -108,7 +108,7 @@ Mở `js/config.js` và sửa:
 | Mục                                     | Trường                                          |
 | --------------------------------------- | ----------------------------------------------- |
 | Tên đơn vị                              | `groupName`                                     |
-| Ngày giờ (đếm ngược dùng mốc này)       | `eventISO`, ví dụ `"2027-01-30T18:00:00+07:00"` |
+| Ngày giờ (đếm ngược dùng mốc này)       | `eventISO`, ví dụ `"2027-01-16T16:00:00+07:00"` |
 | Địa điểm, địa chỉ (cũng tạo nút bản đồ) | `venue`, `address`                              |
 | Trang phục                              | `dress`, `dressSub`                             |
 | Chương trình                            | `program`                                       |

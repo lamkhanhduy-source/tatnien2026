@@ -18,15 +18,15 @@ TetApp.CONFIG = {
   // Ngày giờ diễn ra tiệc, theo chuẩn ISO 8601.
   // "+07:00" = giờ Việt Nam. Đồng hồ đếm ngược dựa vào đúng mốc này,
   // nên khách ở múi giờ nào cũng thấy đếm đúng.
-  eventISO: "2027-01-30T18:00:00+07:00",
+  eventISO: "2027-01-16T16:00:00+07:00",
 
   // Giờ bắt đầu đón khách (chỉ để hiển thị).
-  doorsOpen: "17:30",
+  doorsOpen: "15:30",
 
   // Tên địa điểm và địa chỉ. Hai giá trị này cũng được ghép lại để tạo
   // nút "Xem bản đồ" (mở Google Maps tìm đúng địa điểm).
-  venue: "Sảnh tiệc Hoa Mai",
-  address: "Tầng 3, 123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
+  venue: "Nhà hàng Hương Đồng",
+  address: "184 Đường 3 Tháng 2, Tân An, Cần Thơ",
 
   // Gợi ý trang phục (dòng lớn) và lời nhắn nhỏ bên dưới.
   dress: "Áo dài, vest hoặc màu đỏ và vàng",
@@ -36,12 +36,16 @@ TetApp.CONFIG = {
      Mỗi mục: t = giờ, h = tên phần, p = mô tả ngắn.
      Thêm/xóa/sửa tùy ý, trang tự vẽ lại theo danh sách. */
   program: [
-    { t: "17:30", h: "Đón khách",            p: "Check-in, nhận quà lưu niệm và chụp ảnh tại phông nền." },
-    { t: "18:00", h: "Khai tiệc",            p: "Lời chào mừng và nâng ly đầu tiên." },
-    { t: "19:00", h: "Nhìn lại năm 2026",    p: "Những con số, những cột mốc và lời cảm ơn." },
-    { t: "19:45", h: "Văn nghệ và trò chơi", p: "Các tiết mục của từng nhóm và phần chơi chung." },
-    { t: "20:30", h: "Bốc thăm may mắn",     p: "Quà tặng đầu năm cho những người may mắn." },
-    { t: "21:30", h: "Ảnh lưu niệm",         p: "Chụp ảnh tập thể trước khi chia tay." }
+    { t: "15:30", h: "Đón tiếp, điểm danh",          p: "Check-in, ổn định chỗ ngồi." },
+    { t: "16:00", h: "Khai mạc",                     p: "Văn nghệ mở đầu, tuyên bố lý do, giới thiệu đại biểu và trò chơi khởi động có quà." },
+    { t: "16:20", h: "Tổng kết hoạt động Quỹ",       p: "Tổng kết năm 2026 và báo cáo kế hoạch hoạt động năm 2027." },
+    { t: "16:40", h: "Chúc mừng tân sinh viên G20",  p: "Giới thiệu G20, trao giấy chứng nhận và phát biểu tri ân." },
+    { t: "17:05", h: "Chúc mừng sinh viên tốt nghiệp", p: "Lễ chúc mừng sinh viên tốt nghiệp năm 2026 và phát biểu của đại diện sinh viên." },
+    { t: "17:25", h: "Khen thưởng sinh viên tiêu biểu", p: "Trao khen thưởng, chia sẻ của sinh viên, cựu sinh viên và lãnh đạo Quỹ." },
+    { t: "17:45", h: "Giao lưu, chia sẻ",            p: "Trò chơi giao lưu “Trí nhớ siêu hạn” cùng toàn thể sinh viên." },
+    { t: "18:10", h: "Bế mạc",                       p: "Chụp hình lưu niệm." },
+    { t: "18:20", h: "Dùng tiệc",                    p: "Cùng quây quần dùng tiệc tại nhà hàng." },
+    { t: "20:00", h: "Kết thúc chương trình",        p: "Hẹn gặp lại năm 2027." }
   ],
 
   /* ---------- 3. THƯ VIỆN ẢNH ----------
