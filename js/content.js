@@ -33,6 +33,22 @@
     $("evDress").textContent   = C.dress;
     $("evDressSub").textContent = C.dressSub;
 
+    // 3 chấm màu dress code
+    var row = document.createElement("div");
+    row.className = "dress-colors";
+    (C.dressColors || []).forEach(function (d) {
+      var item = document.createElement("div");
+      var dot = document.createElement("i");
+      dot.style.background = d.color;
+      var name = document.createElement("b");
+      name.textContent = d.name;
+      var note = document.createElement("small");
+      note.textContent = "(" + d.note + ")";
+      item.append(dot, name, note);
+      row.append(item);
+    });
+    $("evDressSub").after(row);
+
     // Nút bản đồ: đường link tìm kiếm Google Maps theo "tên + địa chỉ".
     // encodeURIComponent đổi ký tự đặc biệt/dấu tiếng Việt thành dạng an toàn trong URL.
     $("mapBtn").href = "https://www.google.com/maps/search/?api=1&query=" +

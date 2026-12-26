@@ -30,7 +30,13 @@ TetApp.CONFIG = {
 
   // Gợi ý trang phục (dòng lớn) và lời nhắn nhỏ bên dưới.
   dress: "Áo dài, áo sơ mi, váy, quần tây, hoặc trang phục lịch sự khác",
-  dressSub: "Một chút sắc đỏ cho năm mới thêm may mắn",
+  dressSub: "Dress Code",
+  // 3 màu trang phục: color là mã màu chấm tròn, name là dòng trên, note là dòng dưới
+  dressColors: [
+    { color: "#c8102e", name: "Red",   note: "Đỏ" },
+    { color: "#e0b25a", name: "Gold",  note: "Vàng Đồng" },
+    { color: "#ffffff", name: "White", note: "Trắng" }
+  ],
 
   /* ---------- 2. CHƯƠNG TRÌNH ----------
      Mỗi mục: t = giờ, h = tên phần, p = mô tả ngắn.
