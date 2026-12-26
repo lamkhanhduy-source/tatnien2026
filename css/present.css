@@ -266,3 +266,8 @@ html, body { height: 100%; overflow: hidden; }
   .pr-tile.on img, .pr-tile.on .art { animation: none; }
   .slide.active > * { animation: none; }
 }
+
+/* ---- Trình chiếu: thấy TRỌN bức ảnh, không cắt, không tràn ---- */
+.pr-tile img{object-fit:contain !important;top:11% !important;bottom:auto !important;
+  left:3% !important;width:94% !important;height:70% !important;animation:none !important;transform:none !important}
+.pr-tile::after{display:none}
