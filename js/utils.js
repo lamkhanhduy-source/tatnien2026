@@ -113,6 +113,11 @@ TetApp.utils.photos = function (box, src, alt) {
   if ("IntersectionObserver" in window)   // chỉ đổi ảnh ở ô đang nhìn thấy
     new IntersectionObserver(function (e) { visible = e[e.length - 1].isIntersecting; }).observe(box);
   if (imgs.length < 2) return;
-  setInterval(function () { if (visible && !document.hidden) next(); }, DELAY);
+  // mỗi ô bắt đầu trễ hơn ô trước một nhịp -> các tháng lần lượt đổi
+  var stt = TetApp.utils.photos.count || 0;
+  TetApp.utils.photos.count = stt + 1;
+  setTimeout(function () {
+    setInterval(function () { if (visible && !document.hidden) next(); }, DELAY);
+  }, stt * DELAY / 6);
   box.addEventListener("click", next);    // chạm để đổi ngay
 };
