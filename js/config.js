@@ -29,7 +29,7 @@ TetApp.CONFIG = {
   address: "184 Đường 3 Tháng 2, Tân An, Cần Thơ",
 
   // Gợi ý trang phục (dòng lớn) và lời nhắn nhỏ bên dưới.
-  dress: "Áo dài, vest hoặc màu đỏ và vàng",
+  dress: "Áo dài, áo sơ mi, váy, quần tây, hoặc trang phục lịch sự khác",
   dressSub: "Một chút sắc đỏ cho năm mới thêm may mắn",
 
   /* ---------- 2. CHƯƠNG TRÌNH ----------
