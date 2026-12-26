@@ -1,14 +1,7 @@
 /* =====================================================================
    fullscreen.js - BẬT/TẮT TOÀN MÀN HÌNH
    ---------------------------------------------------------------------
-   Dùng cho trang trình chiếu và trang đếm ngược (chiếu lên máy chiếu).
-   Trình duyệt chỉ cho vào toàn màn hình khi người dùng vừa bấm phím hoặc
-   bấm chuột, nên hàm toggle() phải được gọi từ một sự kiện như vậy.
-
-   API:
-     TetApp.fullscreen.toggle()       bật nếu đang tắt, tắt nếu đang bật
-     TetApp.fullscreen.isOn()         đang toàn màn hình? (true/false)
-     TetApp.fullscreen.onChange(fn)   gọi fn() mỗi khi trạng thái đổi
+   
    ===================================================================== */
 (function () {
   "use strict";

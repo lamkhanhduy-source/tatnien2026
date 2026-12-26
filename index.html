@@ -3,9 +3,6 @@
   =====================================================================
   THƯ MỜI TIỆC TẤT NIÊN 2026 - TRANG CHÍNH (index.html)
   =====================================================================
-  File này chỉ chứa CẤU TRÚC (HTML). Mọi thứ khác nằm ở file riêng:
-    - css/   : giao diện (màu, font, bố cục, hiệu ứng)
-    - js/    : logic (cấu hình, đếm ngược, nhạc, phong bì, lưu dữ liệu...)
 
 -->
 <html lang="vi">
@@ -40,7 +37,6 @@
 
   <!-- ===================================================================
        1) MÀN HÌNH PHONG BÌ (cổng vào)
-       Phủ kín màn hình. Khi bấm vào phong bì, js/envelope.js thêm class
        "open" (mở nắp) rồi "gone" (mờ dần và ẩn).
        =================================================================== -->
   <div class="intro" id="intro" role="dialog" aria-label="Thư mời Tiệc Tất Niên 2026">
@@ -78,7 +74,6 @@
 
     <!-- ===============================================================
          2) HERO: tên nhóm, tiêu đề, năm, lời chào
-         Tên nhóm (#groupName) được js/content.js điền từ config.js.
          =============================================================== -->
     <header class="hero">
       <span class="group" id="groupName">Đại gia đình</span>
@@ -87,23 +82,10 @@
       <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
       <p class="welcome">Một năm nhiều nỗ lực và nhiều kỷ niệm. Trân trọng kính mời đại gia đình cùng quây quần, nâng ly và đón năm mới bên mọi người.</p>
       <span class="signoff">Rất mong được gặp đại gia đình Thắp Sáng Niềm Tin</span>
-      <!-- Dòng "Thư mời dành riêng cho <tên>": luôn ẩn (hidden), chỉ hiện khi đường
-           link có ?ten=Tên khách. js/personalize.js điền chữ và bỏ hidden.
-           Đặt cuối header để các phần tử phía trên giữ nguyên thứ tự hoạt ảnh. -->
+      
       <p class="guest-greeting" id="guestGreeting" hidden></p>
     </header>
 
-    <!-- ===============================================================
-         3) ĐẾM NGƯỢC: ĐÃ TÁCH RA TRANG RIÊNG (countdown.html)
-         Mục này không còn nằm trong thư mời. Giữ lại dòng ghi chú để số
-         thứ tự các mục bên dưới không bị lệch.
-         =============================================================== -->
-
-    <!-- ===============================================================
-         4) THÔNG TIN SỰ KIỆN: ngày, giờ, địa điểm, trang phục
-         Các ô trống (#evDate, #evTime...) được js/content.js điền từ config.js,
-         nên muốn đổi thông tin chỉ cần sửa config.js.
-         =============================================================== -->
     <section class="sec reveal" aria-labelledby="h-details">
       <div class="sec-head"><span class="eyebrow">Thông tin</span><h2 id="h-details">Thời gian và địa điểm</h2></div>
       <div class="panel">
@@ -133,7 +115,7 @@
     </section>
 
     <!-- ===============================================================
-         5) CHƯƠNG TRÌNH: danh sách mốc giờ (js/content.js tạo từ config.program)
+         5) CHƯƠNG TRÌNH: danh sách mốc giờ 
          =============================================================== -->
     <section class="sec reveal" aria-labelledby="h-program">
       <div class="sec-head"><span class="eyebrow">Chương trình</span><h2 id="h-program">Một buổi tối trọn vẹn</h2></div>
@@ -141,7 +123,7 @@
     </section>
 
     <!-- ===============================================================
-         6) THƯ VIỆN ẢNH "MEMORY LANE" (js/content.js tạo từ config.gallery)
+         6) THƯ VIỆN ẢNH "MEMORY LANE" 
          =============================================================== -->
     <section class="sec reveal" aria-labelledby="h-gallery">
       <div class="sec-head"><span class="eyebrow">Memory Lane</span><h2 id="h-gallery">Nhìn lại một năm</h2></div>
@@ -150,8 +132,7 @@
 
     <!-- ===============================================================
          7) FORM XÁC NHẬN THAM DỰ + LỜI CHÚC
-         Logic xử lý nằm ở js/rsvp.js. novalidate: tắt bong bóng báo lỗi
-         mặc định của trình duyệt, ta tự hiện thông báo tiếng Việt.
+         
          =============================================================== -->
     <section class="sec reveal" aria-labelledby="h-rsvp">
       <div class="sec-head"><span class="eyebrow">Xác nhận tham dự</span><h2 id="h-rsvp">Gửi lời hồi đáp</h2></div>
@@ -200,7 +181,6 @@
 
     <!-- ===============================================================
          8) TƯỜNG LỜI CHÚC (SỔ LƯU BÚT) - cập nhật trực tiếp
-         Thống kê + danh sách do js/rsvp.js vẽ lại mỗi khi dữ liệu đổi.
          =============================================================== -->
     <section class="sec reveal" aria-labelledby="h-wall">
       <div class="sec-head"><span class="eyebrow">Sổ lưu bút</span><h2 id="h-wall">Lời chúc từ mọi người</h2></div>
@@ -224,21 +204,6 @@
     </footer>
   </div>
 
-  <!-- ===================================================================
-       NẠP JAVASCRIPT (script thường, KHÔNG dùng module, để mở bằng cách
-       bấm đúp file index.html vẫn chạy được).
-       Mỗi file gắn chức năng của nó vào đối tượng chung `TetApp`.
-       THỨ TỰ BẮT BUỘC:
-         config  -> dữ liệu cấu hình, tạo ra TetApp
-         utils   -> hàm tiện ích dùng chung
-         content -> đổ nội dung tĩnh (ngày giờ, chương trình, ảnh)
-         music, envelope, reveal -> các hiệu ứng
-                   (đếm ngược đã tách sang countdown.html nên không nạp countdown.js)
-         data    -> lớp lưu dữ liệu (Supabase / Claude / localStorage)
-         rsvp    -> form + tường lời chúc, dùng data.js
-         personalize -> cá nhân hóa theo ?ten= (đọc tên khách từ đường link)
-         main    -> khởi động tất cả, luôn nạp CUỐI CÙNG
-       =================================================================== -->
   <script src="js/config.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/content.js"></script>

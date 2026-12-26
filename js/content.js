@@ -1,12 +1,7 @@
 /* =====================================================================
    content.js - ĐỔ NỘI DUNG TĨNH VÀO TRANG
    ---------------------------------------------------------------------
-   Đọc TetApp.CONFIG rồi điền vào các ô trống trong index.html:
-     - tên nhóm, ngày, giờ, địa điểm, trang phục
-     - nút "Xem bản đồ" và nút "Sao chép địa chỉ"
-     - danh sách chương trình (timeline)
-     - thư viện ảnh (gallery)
-   Chạy một lần khi trang tải (được main.js gọi: TetApp.content.init()).
+ 
    ===================================================================== */
 (function () {
   "use strict";

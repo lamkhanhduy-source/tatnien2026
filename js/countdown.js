@@ -1,9 +1,7 @@
 /* =====================================================================
    countdown.js - ĐỒNG HỒ ĐẾM NGƯỢC TỚI NGÀY TIỆC
    ---------------------------------------------------------------------
-   Mỗi giây tính số giây còn lại giữa "bây giờ" và TetApp.CONFIG.eventISO,
-   rồi đổi ra Ngày / Giờ / Phút / Giây và ghi vào 4 ô trong index.html.
-   Khi hết giờ: hiện 00 và đổi dòng ghi chú; đồng hồ tự dừng.
+  
    ===================================================================== */
 (function () {
   "use strict";

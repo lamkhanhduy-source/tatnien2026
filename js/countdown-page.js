@@ -1,11 +1,7 @@
 /* =====================================================================
    countdown-page.js - KHỞI ĐỘNG TRANG ĐẾM NGƯỢC (countdown.html)
    ---------------------------------------------------------------------
-   Việc đếm giờ do js/countdown.js làm (dùng lại nguyên bản). File này chỉ:
-     1. Điền logo, tên đơn vị, tên nhóm, thời gian, địa điểm từ config.js
-     2. Gọi TetApp.countdown.init() để đồng hồ chạy
-     3. Hiện thông báo "Tiệc đã bắt đầu" khi hết giờ
-     4. Bật hiệu ứng hạt vàng và nút/phím F toàn màn hình
+ 
    ===================================================================== */
 (function () {
   "use strict";

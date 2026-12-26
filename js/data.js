@@ -1,33 +1,7 @@
 /* =====================================================================
    data.js - LỚP LƯU DỮ LIỆU (RSVP + LỜI CHÚC)
    ---------------------------------------------------------------------
-   Mục đích: tách riêng "chỗ lưu dữ liệu" khỏi giao diện. File rsvp.js chỉ
-   nói chuyện với một giao diện chung (adapter) gồm 4 hàm, không cần biết
-   dữ liệu thực sự nằm ở đâu. Muốn đổi nơi lưu chỉ cần đổi
-   TetApp.CONFIG.provider trong config.js.
-
-   GIAO DIỆN CHUNG của mỗi adapter:
-     init()                      -> Promise<{ ready, myId, canWrite, isAdmin }>
-         ready    : true nếu kết nối được nơi lưu
-         myId     : id của người đang xem (mỗi người một bản ghi), hoặc null
-         canWrite : true / false / null (null = chưa biết, cứ thử gửi)
-         isAdmin  : true nếu được phép xóa lời chúc của người khác
-     subscribe(onData, onError) -> hàm hủy đăng ký
-         onData(entries, live)   : gọi mỗi khi danh sách thay đổi;
-                                   entries sắp mới nhất trước,
-                                   live = true khi dữ liệu đã xác nhận từ máy chủ
-         onError(code)           : gọi khi mất kết nối / hết quyền
-     save({ name, status, guests, wish }) -> Promise   (tự thêm id + thời gian)
-     remove(id)                  -> Promise            (xóa một bản ghi)
-
-   MỖI BẢN GHI (entry) có dạng:
-     { id, name, status: "yes" | "no", guests: số, wish: chữ, ts: mili-giây }
-
-   MÃ LỖI chuẩn hóa khi save/remove thất bại (đối tượng { code }):
-     "permission" : không có quyền ghi
-     "quota"      : kho dữ liệu đầy
-     "rate"       : gửi quá nhanh
-     "network"    : lỗi mạng / máy chủ
+   
    ===================================================================== */
 (function () {
   "use strict";

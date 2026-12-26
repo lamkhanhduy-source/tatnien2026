@@ -1,14 +1,7 @@
 /* =====================================================================
    envelope.js - PHONG BÌ MỞ THƯ Ở MÀN HÌNH ĐẦU
    ---------------------------------------------------------------------
-   Quy trình khi khách bấm vào phong bì:
-     1. Thêm class "open" vào .intro  -> CSS chạy hoạt ảnh lật nắp, thư trượt lên.
-     2. Hiện nút nhạc và bắt đầu phát nhạc (thao tác bấm cho phép phát âm thanh).
-     3. Sau ~1.9 giây: thêm class "gone" -> màn phong bì mờ dần rồi ẩn.
-        Đồng thời mở khóa cuộn trang và thêm class "opened" lên <body>
-        để CSS chạy hoạt ảnh xuất hiện lần lượt của phần Hero.
-   Trong lúc phong bì còn che, trang bị khóa cuộn (overflow: hidden)
-   để khách không kéo xuống xem nội dung phía sau.
+    Khi mở trang, màn hình đầu tiên là phong bì. Người dùng bấm nút
    ===================================================================== */
 (function () {
   "use strict";

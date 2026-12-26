@@ -1,8 +1,6 @@
 /* =====================================================================
    config.js - CẤU HÌNH THƯ MỜI (file DUY NHẤT bạn cần sửa để đổi nội dung)
    ---------------------------------------------------------------------
-   File này nạp ĐẦU TIÊN. Nó tạo đối tượng chung `TetApp` rồi gắn cấu hình
-   vào TetApp.CONFIG. Các file js khác chỉ ĐỌC cấu hình này.
    ===================================================================== */
 
 // Tạo (hoặc dùng lại) đối tượng chung chứa mọi module của trang.
@@ -69,45 +67,28 @@ TetApp.CONFIG = {
     { label: "Tháng 11 - 12",    cap: "Tổng kết năm",       src: ["Anh/tong-ket-nam1.jpg", "Anh/tong-ket-nam2.jpg", "Anh/tong-ket-nam3.jpg"] }
   ],
 
-  /* ---------- 4. NƠI LƯU DỮ LIỆU RSVP + LỜI CHÚC ----------
-     provider chọn một trong ba:
-       "local"    : lưu trong trình duyệt của CHÍNH MÁY NÀY (localStorage).
-                    Dùng để xem thử/chạy demo. KHÔNG đồng bộ giữa các thiết bị.
-       "supabase" : lưu lên Supabase, đồng bộ trực tiếp mọi thiết bị.
-                    Điền url + anonKey bên dưới (xem README.md để tạo).
-       "claude"   : chỉ dùng khi dán trang này vào Claude Artifact
-                    (dùng cơ sở dữ liệu có sẵn của Claude). */
+   /* ---------- 4. DỮ LIỆU LƯU TRỮ LỜI CHÚC + XÁC NHẬN THAM DỰ ----------*/
   provider: "supabase",
 
   supabase: {
-    url: "https://itxnntcfxjmxhcjxszhn.supabase.co",        // ví dụ: "https://abcdxyz.supabase.co"
-    anonKey: "sb_publishable_35slWoMPmTScEEvS57XJ3Q_ikiOLbd0",    // khóa "anon public" trong Project Settings > API
-    table: "rsvps"  // tên bảng (tạo bằng đoạn SQL trong README.md)
+    url: "https://itxnntcfxjmxhcjxszhn.supabase.co",        
+    anonKey: "sb_publishable_35slWoMPmTScEEvS57XJ3Q_ikiOLbd0",    
+    table: "rsvps"  
   },
 
   /* =====================================================================
-     CÁC MỤC DƯỚI ĐÂY LÀ MỚI (phục vụ trang trình chiếu, trang đếm ngược và
-     công cụ gửi mail). Các mục phía trên giữ nguyên như cũ.
+       5. THƯƠNG HIỆU (logo + tên đơn vị)
      ===================================================================== */
 
-  /* ---------- 5. THƯƠNG HIỆU (logo + tên đơn vị) ----------
-     Dùng cho trang trình chiếu (trinh-chieu.html) và trang đếm ngược
-     (countdown.html), để giống màn hình phong bì của thư mời.
-     LƯU Ý: trong index.html, màn hình phong bì đang ghi cứng đúng logo và tên
-     này. Nếu đổi tên/logo thì sửa cả ở đó cho đồng bộ.
-     Để logo là "" nếu không muốn hiện logo. */
+  /* ---------- 5. THƯƠNG HIỆU (logo + tên đơn vị) ----------*/
+    
   brand: {
     logo: "article-2060.png",
     name: "QUỸ HỌC BỔNG THẮP SÁNG NIỀM TIN - CỘNG ĐỒNG CẦN THƠ"
   },
 
   /* ---------- 6. ĐƯỜNG LINK CÔNG KHAI CỦA THƯ MỜI ----------
-     Địa chỉ web nơi bạn đưa thư mời lên mạng, ví dụ
-     "https://tiec-tat-nien.vercel.app/".
-     Dùng để: (1) vẽ mã QR trên trang trình chiếu cho khách quét gửi lời chúc,
-              (2) tạo link riêng cho từng khách trong tao-link.html.
-     Để "" thì các trang tự lấy địa chỉ của chính nơi đang mở (chỉ có tác dụng
-     khi trang đã nằm trên mạng, không có tác dụng khi mở file trực tiếp). */
+ */
   publicUrl: "https://tatnien2026-orpin.vercel.app/",
 
   /* ---------- 7. TRANG TRÌNH CHIẾU: thời lượng mỗi slide (đơn vị GIÂY) ----------

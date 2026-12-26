@@ -1,17 +1,7 @@
 /* =====================================================================
    sparkle.js - HIỆU ỨNG HẠT VÀNG LẤP LÁNH BAY LÊN (nền trang)
    ---------------------------------------------------------------------
-   Dùng cho trang trình chiếu (trinh-chieu.html) và trang đếm ngược
-   (countdown.html). Vẽ bằng <canvas> phủ kín màn hình, nằm SAU nội dung,
-   không bấm trúng được (pointer-events: none đặt trong CSS của từng trang).
-
-   Cách dùng:   TetApp.sparkle.init(document.getElementById("sparkle"));
-
-   Tiết kiệm tài nguyên:
-     - Số hạt tự tính theo diện tích màn hình (20 đến 80 hạt).
-     - Tab bị ẩn thì tạm dừng vẽ.
-     - Người dùng bật "giảm chuyển động" của hệ điều hành: chỉ vẽ MỘT khung
-       tĩnh, không chuyển động.
+  
    ===================================================================== */
 (function () {
   "use strict";

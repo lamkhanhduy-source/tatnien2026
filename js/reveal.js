@@ -1,17 +1,7 @@
 /* =====================================================================
    reveal.js - HIỆN DẦN CÁC MỤC KHI CUỘN TỚI
    ---------------------------------------------------------------------
-   Các thẻ có class "reveal" ban đầu hơi mờ và thấp xuống một chút
-   (xem css/base.css). Khi chúng đi vào màn hình, ta thêm class "in"
-   để CSS chạy hiệu ứng hiện lên mượt.
-
-   Dùng IntersectionObserver: API của trình duyệt báo "phần tử này đã
-   vào màn hình chưa", hiệu quả hơn nhiều so với lắng nghe sự kiện cuộn.
-
-   Các lớp bảo vệ để nội dung KHÔNG BAO GIỜ bị kẹt ở trạng thái ẩn:
-     - Trình duyệt cũ không có IntersectionObserver -> hiện tất cả ngay.
-     - Phần tử đã nằm trong màn hình lúc tải -> hiện ngay.
-     - Sau 2.5 giây, phần tử nào ở gần màn hình mà chưa hiện -> ép hiện.
+  
    ===================================================================== */
 (function () {
   "use strict";

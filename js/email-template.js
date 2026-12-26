@@ -1,24 +1,7 @@
 /* =====================================================================
    email-template.js - MẪU THƯ EMAIL MỜI TIỆC (dùng cho tao-link.html)
    ---------------------------------------------------------------------
-   Vì sao cần file này?
-     Email KHÔNG chạy được JavaScript và hầu hết ứng dụng mail chặn hoạt ảnh,
-     nên không thể gửi thẳng trang thư mời (có phong bì, nhạc, form...) vào
-     trong thư. Cách làm chuẩn: gửi một lá thư NGẮN, đẹp, có nút bấm; khách
-     bấm nút thì mở trang thư mời đầy đủ (index.html) trên trình duyệt.
-
-   Mỗi khách có một link riêng kèm tên (?ten=...) để thư mời chào đích danh.
-
-   API (TetApp.email):
-     subject()                 tiêu đề thư
-     normalizeBase(base)       chuẩn hóa địa chỉ web của thư mời
-     linkFor(base, name)       link riêng của một khách
-     text(name, link)          nội dung dạng chữ thuần (dùng cho mailto:)
-     html(name, link, base)    nội dung HTML đẹp để dán vào thư
-
-   HTML email dùng bảng (table) và style viết thẳng vào từng thẻ (inline),
-   không dùng CSS ngoài, không dùng JavaScript: đó là cách duy nhất để Gmail,
-   Outlook, Apple Mail... hiển thị đúng và ổn định.
+   
    ===================================================================== */
 (function () {
   "use strict";

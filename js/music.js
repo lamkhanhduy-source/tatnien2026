@@ -1,19 +1,7 @@
 /* =====================================================================
    music.js - NHẠC NỀN TỰ TẠO + NÚT BẬT/TẮT
    ---------------------------------------------------------------------
-   Không dùng file mp3. Giai điệu được TẠO RA bằng Web Audio API
-   (bộ tổng hợp âm thanh của trình duyệt): vừa không vướng bản quyền,
-   vừa không phải tải file nặng.
-
-   Nhạc gồm:
-     - Giai điệu: 16 nốt thang âm ngũ cung giọng Rê trưởng, nghe êm, vui.
-     - Hợp âm nền: 4 hợp âm D - Bm - G - A, mỗi hợp âm kéo dài 4 nhịp.
-     - Nốt trầm: đánh theo gốc hợp âm.
-   Trình duyệt chỉ cho phát âm thanh SAU khi người dùng bấm/chạm,
-   nên nhạc bắt đầu khi khách mở phong bì (xem envelope.js).
-
-   Muốn dùng file nhạc riêng: thay phần "engine" bằng thẻ <audio> hoặc
-   new Audio("music/bai-hat.mp3") với loop = true.
+   
    ===================================================================== */
 (function () {
   "use strict";

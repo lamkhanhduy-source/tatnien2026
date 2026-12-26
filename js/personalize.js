@@ -1,18 +1,7 @@
 /* =====================================================================
    personalize.js - CÁ NHÂN HÓA THƯ MỜI THEO TÊN KHÁCH
    ---------------------------------------------------------------------
-   Mỗi khách nhận một đường link riêng có kèm tên, ví dụ:
-     https://ten-mien-cua-ban/?ten=Nguy%E1%BB%85n%20V%C4%83n%20A
-   Khi mở link đó, thư mời sẽ:
-     1. Ghi tên khách trên lá thư ở màn hình phong bì
-     2. Hiện dòng "Thư mời dành riêng cho <tên>" ở phần đầu trang
-     3. Điền sẵn tên vào ô "Họ và tên" của form xác nhận (khách vẫn sửa được)
-   Không có ?ten= trong link: file này không làm gì cả, thư mời giữ nguyên.
-
-   Link được tạo hàng loạt bằng công cụ tao-link.html.
-
-   LƯU Ý: tên nằm ngay trong link nên ai có link đều thấy tên đó. Đây chỉ là
-   lời chào cho đẹp, KHÔNG phải cơ chế bảo mật.
+  
    ===================================================================== */
 (function () {
   "use strict";
