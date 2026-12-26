@@ -35,7 +35,8 @@ TetApp.CONFIG = {
   dressColors: [
     { color: "#c8102e", name: "Red",   note: "Đỏ" },
     { color: "#e0b25a", name: "Gold",  note: "Vàng Đồng" },
-    { color: "#ffffff", name: "White", note: "Trắng" }
+    { color: "#ffffff", name: "White", note: "Trắng" },
+    { color: "#0000ff", name: "Blue",  note: "Xanh Dương" }
   ],
 
   /* ---------- 2. CHƯƠNG TRÌNH ----------
