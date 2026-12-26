@@ -7,18 +7,6 @@
     - css/   : giao diện (màu, font, bố cục, hiệu ứng)
     - js/    : logic (cấu hình, đếm ngược, nhạc, phong bì, lưu dữ liệu...)
 
-  Thứ tự nạp file JS ở cuối trang RẤT QUAN TRỌNG: file sau dùng
-  những thứ do file trước tạo ra (xem chú thích ở khối <script>).
-
-  Cách chạy: mở trực tiếp file này bằng trình duyệt (không cần server).
-  Muốn dùng dữ liệu chung giữa các thiết bị: xem README.md.
-
-  CÁC TRANG KHÁC CỦA DỰ ÁN:
-    - index.html        (file này) thư mời, gửi qua email cho từng khách
-    - countdown.html    đếm ngược (đã tách riêng khỏi thư mời)
-    - trinh-chieu.html  trình chiếu toàn màn hình tại buổi tiệc
-    - tao-link.html     công cụ tạo link + nội dung email cho từng khách
-  Thư mời cá nhân hóa: thêm ?ten=Tên vào đường link (xem js/personalize.js).
 -->
 <html lang="vi">
 <head>
@@ -97,8 +85,8 @@
       <h1>Tiệc Tất Niên</h1>
       <div class="year" aria-label="Hai nghìn không trăm hai mươi sáu">2026</div>
       <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 12 12"><path d="M6 0l6 6-6 6-6-6z" fill="currentColor"/></svg><i></i></div>
-      <p class="welcome">Một năm nhiều nỗ lực và nhiều kỷ niệm. Trân trọng kính mời bạn cùng quây quần, nâng ly và đón năm mới bên mọi người.</p>
-      <span class="signoff">Rất mong được gặp bạn</span>
+      <p class="welcome">Một năm nhiều nỗ lực và nhiều kỷ niệm. Trân trọng kính mời đại gia đình cùng quây quần, nâng ly và đón năm mới bên mọi người.</p>
+      <span class="signoff">Rất mong được gặp đại gia đình Thắp Sáng Niềm Tin</span>
       <!-- Dòng "Thư mời dành riêng cho <tên>": luôn ẩn (hidden), chỉ hiện khi đường
            link có ?ten=Tên khách. js/personalize.js điền chữ và bỏ hidden.
            Đặt cuối header để các phần tử phía trên giữ nguyên thứ tự hoạt ảnh. -->
@@ -137,7 +125,7 @@
               </div>
             </div>
           </li>
-          <li><span class="k">Trang phục</span><div class="v"><strong id="evDress" class="no-caps"></strong><span id="evDressSub"></span></div></li>
+          <li><span class="k">🔴Trang phục</span><div class="v"><strong id="evDress" class="no-caps"></strong><span id="evDressSub"></span></div></li>
         </ul>
       </div>
     </section>
