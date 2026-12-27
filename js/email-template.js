@@ -56,23 +56,46 @@
     return { day: cap(day), time: time, venue: C.venue + ", " + C.address };
   }
 
+  /* ---------- LỜI THƯ THEO XƯNG HÔ: sửa câu chữ ở đây ---------- */
+  var LOI = {
+    "":  { chao: "Kính gửi", goi: "",     mac: "bạn",
+           moi: "Trân trọng kính mời bạn cùng quây quần, nâng ly và đón năm mới trong đêm tiệc cuối năm của chúng ta.",
+           link: "Mở thư mời và xác nhận tham dự tại:", ket: "Rất mong được gặp bạn." },
+    chu: { chao: "Kính gửi", goi: "Chú",  mac: "Chú",
+           moi: "Con trân trọng kính mời Chú đến chung vui, cùng quây quần và đón năm mới trong đêm tiệc cuối năm. Sự có mặt của Chú là niềm vinh hạnh của tụi con.",
+           link: "Chú mở thư mời và xác nhận tham dự giúp con tại đây ạ:", ket: "Con rất mong được đón tiếp Chú ạ." },
+    anh: { chao: "Thân gửi", goi: "Anh",  mac: "Anh",
+           moi: "Em trân trọng mời Anh đến chung vui, cùng nâng ly và đón năm mới trong đêm tiệc cuối năm. Có Anh tham dự, buổi tiệc sẽ thêm trọn vẹn.",
+           link: "Anh mở thư mời và xác nhận tham dự giúp em tại đây nhé:", ket: "Em rất mong được gặp Anh." },
+    chi: { chao: "Thân gửi", goi: "Chị",  mac: "Chị",
+           moi: "Em trân trọng mời Chị đến chung vui, cùng nâng ly và đón năm mới trong đêm tiệc cuối năm. Có Chị tham dự, buổi tiệc sẽ thêm trọn vẹn.",
+           link: "Chị mở thư mời và xác nhận tham dự giúp em tại đây nhé:", ket: "Em rất mong được gặp Chị." },
+    ban: { chao: "Thân gửi", goi: "Bạn",  mac: "Bạn",
+           moi: "Tui mời Bạn tới chung vui đêm tiệc cuối năm, mình cùng quây quần, cụng ly và đón năm mới cho thiệt rộn ràng nha!",
+           link: "Bạn mở thư mời và xác nhận giúp Tui ở đây nha:", ket: "Tui mong gặp Bạn lắm đó!" }
+  };
+  function loi(xung) { return LOI[xung] || LOI[""]; }
+  /** "Chú Minh"; không chọn xưng hô thì chỉ là tên. */
+  function who(name, L) { return name ? (L.goi ? L.goi + " " : "") + name : L.mac; }
+
   /** Nội dung dạng chữ thuần (dùng làm nội dung thư khi bấm "Soạn thư"). */
-  function text(name, link) {
+  function text(name, link, xung) {
+    var L = loi(xung);
     var ev = eventStrings();
-    var hello = name ? "Kính gửi " + name + "," : "Kính gửi bạn,";
+    var hello = L.chao + " " + who(name, L) + ",";
     var sign = (C.brand && C.brand.name) || C.groupName;
     var lines = [
       hello,
       "",
-      "Trân trọng kính mời bạn tham dự TIỆC TẤT NIÊN 2026.",
+      L.moi,
       "",
       "Thời gian: " + ev.time + ", " + ev.day,
       "Địa điểm: " + ev.venue,
       "",
-      "Mở thư mời và xác nhận tham dự tại:",
+      L.link,
       link,
       "",
-      "Rất mong được gặp bạn.",
+      L.ket,
       sign
     ];
     return lines.join("\n");
@@ -83,7 +106,8 @@
    * base dùng để tạo địa chỉ tuyệt đối cho logo (ảnh trong email phải có địa chỉ
    * đầy đủ trên mạng). Nếu base không phải http/https thì bỏ logo.
    */
-  function html(name, link, base) {
+  function html(name, link, base, xung) {
+    var L = loi(xung);
     var ev = eventStrings();
     var brand = C.brand || {};
     var b = normalizeBase(base);
@@ -94,7 +118,7 @@
       try { logoUrl = new URL(brand.logo, b).href; } catch (e) { logoUrl = ""; }
     }
 
-    var hello = name ? "Kính gửi <b style=\"color:#fff0c2;\">" + esc(name) + "</b>," : "Kính gửi bạn,";
+    var hello = L.chao + " <b style=\"color:#fff0c2;\">" + esc(who(name, L)) + "</b>,";
     var sign = esc(brand.name || C.groupName);
 
     // Một dòng thông tin: nhãn vàng bên trái, giá trị bên phải
@@ -131,7 +155,7 @@
 
       // Lời chào + lời mời
       '<tr><td style="padding:26px 32px 0;font:15px/1.65 Arial,Helvetica,sans-serif;color:#fff3e2;">',
-      hello + '<br><br>Trân trọng kính mời bạn cùng quây quần, nâng ly và đón năm mới trong đêm tiệc cuối năm của chúng ta.',
+      hello + '<br><br>' + esc(L.moi),
       '</td></tr>',
 
       // Bảng thông tin: ngày, giờ, địa điểm
@@ -154,7 +178,7 @@
       '</td></tr>',
 
       // Lời kết
-      '<tr><td align="center" style="padding:26px 32px 32px;font:italic 20px Georgia,\'Times New Roman\',serif;color:#fff0c2;">Rất mong được gặp bạn</td></tr>',
+      '<tr><td align="center" style="padding:26px 32px 32px;font:italic 20px Georgia,\'Times New Roman\',serif;color:#fff0c2;">' + esc(L.ket) + '</td></tr>',
 
       '</table>',
       '</td></tr></table>',

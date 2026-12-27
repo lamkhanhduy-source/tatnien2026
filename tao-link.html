@@ -56,7 +56,7 @@
     <!-- BƯỚC 2: danh sách khách -->
     <section class="t-panel" aria-labelledby="t-h2">
       <h2 id="t-h2"><span class="t-step">2</span> Danh sách khách</h2>
-      <label class="t-label" for="guests">Mỗi dòng một người: Tên, email (email có thể bỏ trống)</label>
+      <label class="t-label" for="guests">Mỗi dòng một người: Tên, email, xưng hô (Chú, Anh, Chị, Bạn)</label>
       <textarea class="t-input" id="guests" rows="7" spellcheck="false"
                 placeholder="Nguyễn Văn A, a@example.com&#10;Trần Thị B | b@example.com&#10;Lê Văn C"></textarea>
       <div class="t-row">
@@ -76,6 +76,15 @@
       <input class="t-input" type="text" id="mailUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
       <label class="t-label" for="mailKey">Mật khẩu gửi</label>
       <input class="t-input" type="password" id="mailKey" autocomplete="off">
+      <label class="t-label" for="xungAll">Đổi xưng hô cho người được tick (không tick ai thì đổi tất cả)</label>
+      <select class="t-input" id="xungAll">
+        <option value="-">-- Chọn xưng hô --</option>
+        <option value="">Chung (Kính gửi)</option>
+        <option value="chu">Chú (xưng con)</option>
+        <option value="anh">Anh (xưng em)</option>
+        <option value="chi">Chị (xưng em)</option>
+        <option value="ban">Bạn (xưng Tui)</option>
+      </select>
       <div class="t-row t-send">
         <label><input type="checkbox" class="t-tick" id="chkAll"> Chọn tất cả</label>
         <button class="btn solid" id="btnSend" type="button" disabled>Gửi mail cho 0 người</button>

@@ -27,6 +27,12 @@
 
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;   // kiểm tra email kiểu đơn giản
 
+  var XUNG = [["", "Chung (Kính gửi)"], ["chu", "Chú (xưng con)"], ["anh", "Anh (xưng em)"], ["chi", "Chị (xưng em)"], ["ban", "Bạn (xưng Tui)"]];
+  var XUNG_TU_CHU = { "chú": "chu", "anh": "anh", "chị": "chi", "bạn": "ban" };
+  var xungChon = {};                       // xưng hô đã chọn tay trên từng thẻ
+  function keyOf(g) { return (g.email || g.name).toLowerCase(); }
+  function xungOf(g) { var v = xungChon[keyOf(g)]; return v === undefined ? g.xung : v; }
+
   /**
    * Tách ô văn bản thành danh sách khách.
    * Mỗi dòng là một người. Các phần trong dòng ngăn cách bằng dấu phẩy, chấm phẩy,
@@ -46,8 +52,14 @@
         if (!email && EMAIL_RE.test(part)) email = part;
         else nameParts.push(part);
       });
+      // cột xưng hô (không bắt buộc): "Tên, email, Chú"
+      var xung = "";
+      for (var k = nameParts.length - 1; k >= 0 && nameParts.length > 1; k--) {
+        var x = XUNG_TU_CHU[nameParts[k].normalize("NFC").toLowerCase()];
+        if (x) { xung = x; nameParts.splice(k, 1); break; }
+      }
       var name = nameParts.join(" ").replace(/\s+/g, " ").slice(0, 60);  // cùng giới hạn 60 ký tự với ô họ tên
-      if (name || email) out.push({ name: name, email: email });
+      if (name || email) out.push({ name: name, email: email, xung: xung });
     });
     return out;
   }
@@ -188,7 +200,7 @@
       out.textContent = "Đang gửi " + i + "/" + list.length + ": " + g.email;
       fetch(url, { method: "POST", body: JSON.stringify({
         key: key, to: g.email, subject: E.subject(),
-        text: E.text(g.name, link), html: E.html(g.name, link, base)
+        text: E.text(g.name, link, xungOf(g)), html: E.html(g.name, link, base, xungOf(g))
       }) }).then(function (r) { return r.json(); }).then(function (r) {
         if (r.ok) {
           ok++; sent[id] = true; picked[id] = false; status[id] = "";
@@ -211,7 +223,7 @@
 
   /** Địa chỉ mailto: người nhận, tiêu đề và nội dung đã mã hóa cho URL. */
   function mailtoFor(guest, link) {
-    var body = E.text(guest.name, link);
+    var body = E.text(guest.name, link, xungOf(guest));
     return "mailto:" + encodeURIComponent(guest.email) +
       "?subject=" + encodeURIComponent(E.subject()) +
       "&body=" + encodeURIComponent(body).replace(/%0A/g, "%0D%0A");   // xuống dòng kiểu Windows cho ứng dụng mail
@@ -264,6 +276,16 @@
     }
     li.append(who);
 
+    // Chọn xưng hô riêng cho người này
+    var sel = document.createElement("select");
+    sel.className = "t-input t-xung";
+    sel.disabled = sending;
+    sel.setAttribute("aria-label", "Xưng hô với " + (guest.name || "khách"));
+    XUNG.forEach(function (x) { sel.add(new Option(x[1], x[0])); });
+    sel.value = xungOf(guest);
+    sel.addEventListener("change", function () { xungChon[keyOf(guest)] = sel.value; render(); });
+    li.append(sel);
+
     // Ô link riêng (chỉ đọc; bấm vào là bôi đen toàn bộ để chép tay được)
     var input = document.createElement("input");
     input.type = "text";
@@ -300,7 +322,7 @@
 
     var copyHtmlBtn = button("Sao chép thư HTML", function () {
       if (!link) return;
-      copyHtml(E.html(guest.name, link, base), E.text(guest.name, link)).then(function (kind) {
+      copyHtml(E.html(guest.name, link, base, xungOf(guest)), E.text(guest.name, link, xungOf(guest))).then(function (kind) {
         flash(copyHtmlBtn, kind === "rich" ? "Đã chép thư" : kind === "source" ? "Đã chép mã HTML" : "Không chép được");
       });
     });
@@ -314,7 +336,7 @@
       var frame = document.createElement("iframe");
       frame.setAttribute("sandbox", "");
       frame.title = "Xem trước thư gửi " + (guest.name || "khách");
-      frame.srcdoc = E.html(guest.name, link, base);
+      frame.srcdoc = E.html(guest.name, link, base, xungOf(guest));
       box.append(frame);
       li.append(box);
     }
@@ -403,6 +425,14 @@
       render();
     });
     $("btnSend").addEventListener("click", sendAll);
+    $("xungAll").addEventListener("change", function () {
+      var v = $("xungAll").value;
+      if (v === "-") return;
+      var co = chosen(), list = co.length ? co : guests;   // có tick thì chỉ đổi người được tick
+      list.forEach(function (g) { xungChon[keyOf(g)] = v; });
+      $("xungAll").value = "-";
+      render();
+    });
 
     refresh();
   }

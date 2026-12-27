@@ -73,3 +73,6 @@ textarea.t-input { resize: vertical; min-height: 140px; }
 .t-who em{font-style:normal;color:#ffd35a;margin-left:8px;font-size:13px}
 .t-send{align-items:center;gap:16px;margin-top:12px}
 .btn:disabled{opacity:.5;cursor:not-allowed}
+
+.t-xung{margin:8px 0;max-width:240px}
+.t-wrap select option{background:#42060f;color:#fff0c2}
