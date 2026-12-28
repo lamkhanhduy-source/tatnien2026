@@ -37,6 +37,9 @@
   }
 
   /** Link riêng của khách: <địa chỉ>?ten=<tên mã hóa>. Không có tên thì chỉ là địa chỉ gốc. */
+  /** Gộp dấu tiếng Việt (tránh lỗi "TÂ´T" trong Gmail). */
+  function nfc(fn) { return function () { return fn.apply(this, arguments).normalize("NFC"); }; }
+
   function linkFor(base, name, xung, cv) {
     var b = normalizeBase(base);
     if (!b) return "";
@@ -118,14 +121,14 @@
       try { logoUrl = new URL(brand.logo, b).href; } catch (e) { logoUrl = ""; }
     }
 
-    var hello = L.chao + "<br><span style=\"display:inline-block;margin-top:6px;font-family:'Dancing Script',Georgia,'Times New Roman',serif;font-size:28px;line-height:1.35;font-weight:bold;color:#ffd35a;\">" + esc(who(name, L)) + "</span>" + (name && cv ? "<br><span style=\"font-size:15px;color:#fff0c2;\">" + esc(cv) + "</span>" : "");
+    var hello = L.chao + "<br><span style=\"display:inline-block;margin-top:6px;font-family:'Dancing Script','Times New Roman',serif;font-size:28px;line-height:1.35;font-weight:bold;color:#ffd35a;\">" + esc(who(name, L)) + "</span>" + (name && cv ? "<br><span style=\"font-size:15px;color:#fff0c2;\">" + esc(cv) + "</span>" : "");
     var sign = esc(brand.name || C.groupName);
 
     // Một dòng thông tin: nhãn vàng bên trái, giá trị bên phải
     function row(label, value) {
       return '<tr>' +
         '<td width="96" valign="top" style="padding:10px 0;border-top:1px solid #5a4425;font:600 11px Arial,Helvetica,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#ffc94a;">' + label + '</td>' +
-        '<td valign="top" style="padding:10px 0;border-top:1px solid #5a4425;font:16px/1.4 Georgia,\'Times New Roman\',serif;color:#fff0c2;">' + esc(value) + '</td>' +
+        '<td valign="top" style="padding:10px 0;border-top:1px solid #5a4425;font:16px/1.4 \'Times New Roman\',serif;color:#fff0c2;">' + esc(value) + '</td>' +
         '</tr>';
     }
 
@@ -150,7 +153,7 @@
       '</td></tr>',
 
       // Tiêu đề
-      '<tr><td align="center" style="padding:8px 28px 0;font:bold 34px/1.15 Georgia,\'Times New Roman\',serif;letter-spacing:3px;color:#fff0c2;">TIỆC TẤT NIÊN 2026</td></tr>',
+      '<tr><td align="center" style="padding:8px 28px 0;font:bold 34px/1.15 \'Times New Roman\',serif;letter-spacing:3px;color:#fff0c2;">TIỆC TẤT NIÊN 2026</td></tr>',
       '<tr><td align="center" style="padding:8px 28px 0;font:13px Arial,Helvetica,sans-serif;letter-spacing:2px;color:#ffc94a;">' + sign + '</td></tr>',
 
       // Lời chào + lời mời
@@ -178,7 +181,7 @@
       '</td></tr>',
 
       // Lời kết
-      '<tr><td align="center" style="padding:26px 32px 32px;font:italic 20px Georgia,\'Times New Roman\',serif;color:#fff0c2;">' + esc(L.ket) + '</td></tr>',
+      '<tr><td align="center" style="padding:26px 32px 32px;font:italic 20px \'Times New Roman\',serif;color:#fff0c2;">' + esc(L.ket) + '</td></tr>',
 
       '</table>',
       '</td></tr></table>',
@@ -187,6 +190,6 @@
   }
 
   TetApp.email = {
-    subject: subject, normalizeBase: normalizeBase, linkFor: linkFor, text: text, html: html
+    subject: nfc(subject), normalizeBase: normalizeBase, linkFor: linkFor, text: nfc(text), html: nfc(html)
   };
 })();
