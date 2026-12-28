@@ -37,11 +37,11 @@
   }
 
   /** Link riêng của khách: <địa chỉ>?ten=<tên mã hóa>. Không có tên thì chỉ là địa chỉ gốc. */
-  function linkFor(base, name) {
+  function linkFor(base, name, xung) {
     var b = normalizeBase(base);
     if (!b) return "";
     name = String(name || "").trim();
-    return name ? b + "?ten=" + encodeURIComponent(name) : b;
+    return name ? b + "?ten=" + encodeURIComponent(name) + (xung ? "&xh=" + xung : "") : b;
   }
 
   /** Các chuỗi ngày giờ dùng chung cho cả bản chữ và bản HTML. */
@@ -58,19 +58,19 @@
 
   /* ---------- LỜI THƯ THEO XƯNG HÔ: sửa câu chữ ở đây ---------- */
   var LOI = {
-    "":  { chao: "Kính gửi", goi: "",     mac: "bạn",
+    "":  { chao: "Thân mời", goi: "",     mac: "bạn",
            moi: "Trân trọng kính mời bạn cùng quây quần, nâng ly và đón năm mới trong đêm tiệc cuối năm của chúng ta.",
            link: "Mở thư mời và xác nhận tham dự tại:", ket: "Rất mong được gặp bạn." },
     chu: { chao: "Kính gửi", goi: "Chú",  mac: "Chú",
            moi: "Con trân trọng kính mời Chú đến chung vui, cùng quây quần và đón năm mới trong đêm tiệc cuối năm. Sự có mặt của Chú là niềm vinh hạnh của tụi con.",
            link: "Chú mở thư mời và xác nhận tham dự giúp con tại đây ạ:", ket: "Con rất mong được đón tiếp Chú ạ." },
-    anh: { chao: "Thân gửi", goi: "Anh",  mac: "Anh",
+    anh: { chao: "Thân mời", goi: "Anh",  mac: "Anh",
            moi: "Em trân trọng mời Anh đến chung vui, cùng nâng ly và đón năm mới trong đêm tiệc cuối năm. Có Anh tham dự, buổi tiệc sẽ thêm trọn vẹn.",
            link: "Anh mở thư mời và xác nhận tham dự giúp em tại đây nhé:", ket: "Em rất mong được gặp Anh." },
-    chi: { chao: "Thân gửi", goi: "Chị",  mac: "Chị",
+    chi: { chao: "Thân mời", goi: "Chị",  mac: "Chị",
            moi: "Em trân trọng mời Chị đến chung vui, cùng nâng ly và đón năm mới trong đêm tiệc cuối năm. Có Chị tham dự, buổi tiệc sẽ thêm trọn vẹn.",
            link: "Chị mở thư mời và xác nhận tham dự giúp em tại đây nhé:", ket: "Em rất mong được gặp Chị." },
-    ban: { chao: "Thân gửi", goi: "Bạn",  mac: "Bạn",
+    ban: { chao: "Thân mời", goi: "Bạn",  mac: "Bạn",
            moi: "Tui mời Bạn tới chung vui đêm tiệc cuối năm, mình cùng quây quần, cụng ly và đón năm mới cho thiệt rộn ràng nha!",
            link: "Bạn mở thư mời và xác nhận giúp Tui ở đây nha:", ket: "Tui mong gặp Bạn lắm đó!" }
   };
@@ -118,7 +118,7 @@
       try { logoUrl = new URL(brand.logo, b).href; } catch (e) { logoUrl = ""; }
     }
 
-    var hello = L.chao + " <b style=\"color:#fff0c2;\">" + esc(who(name, L)) + "</b>,";
+    var hello = L.chao + "<br><span style=\"display:inline-block;margin-top:6px;font-family:'Dancing Script',Georgia,'Times New Roman',serif;font-size:28px;line-height:1.35;font-weight:bold;color:#ffd35a;\">" + esc(who(name, L)) + "</span>";
     var sign = esc(brand.name || C.groupName);
 
     // Một dòng thông tin: nhãn vàng bên trái, giá trị bên phải

@@ -20,6 +20,26 @@
     return raw.replace(/\s+/g, " ").trim().slice(0, 60);
   }
 
+  /* Lời mời trên thiệp theo xưng hô (?xh=chu|anh|chi|ban). Sửa câu chữ ở đây. */
+  var LOI = {
+    chu: { goi: "Chú", chao: "Kính gửi",
+           moi: "Con trân trọng kính mời Chú đến chung vui, cùng quây quần và đón năm mới bên đại gia đình.",
+           ket: "Con rất mong được đón tiếp Chú ạ." },
+    anh: { goi: "Anh", chao: "Thân mời",
+           moi: "Em trân trọng mời Anh đến chung vui, cùng nâng ly và đón năm mới bên đại gia đình.",
+           ket: "Em rất mong được gặp Anh." },
+    chi: { goi: "Chị", chao: "Thân mời",
+           moi: "Em trân trọng mời Chị đến chung vui, cùng nâng ly và đón năm mới bên đại gia đình.",
+           ket: "Em rất mong được gặp Chị." },
+    ban: { goi: "Bạn", chao: "Thân mời",
+           moi: "Tui mời Bạn tới chung vui, mình cùng quây quần, cụng ly và đón năm mới cho thiệt rộn ràng nha!",
+           ket: "Tui mong gặp Bạn lắm đó!" }
+  };
+  function getLoi() {
+    var x = new URLSearchParams(window.location.search).get("xh");
+    return Object.prototype.hasOwnProperty.call(LOI, x) ? LOI[x] : { goi: "", chao: "Thân mời" };
+  }
+
   /** Thêm dòng tên khách lên lá thư ở màn hình phong bì. */
   function addNameToLetter(name) {
     var letter = document.querySelector("#intro .letter");
@@ -36,12 +56,26 @@
     var name = getName();
     if (!name) return;                            // không có tên: giữ nguyên thư mời
 
-    addNameToLetter(name);
+    var L = getLoi();
+    var full = (L.goi ? L.goi + " " : "") + name;
+    addNameToLetter(full);
+    var moiThu = document.querySelector("#intro .letter > small:not(.letter-to)");
+    if (moiThu) moiThu.textContent = L.chao;
+
+    var welcome = document.querySelector(".hero .welcome");
+    var signoff = document.querySelector(".hero .signoff");
+    if (L.moi && welcome) welcome.textContent = "Một năm nhiều nỗ lực và nhiều kỷ niệm. " + L.moi;
+    if (L.ket && signoff) signoff.textContent = L.ket;
 
     // Dòng chào ở phần đầu trang (phần tử đã có sẵn trong index.html, đang hidden)
     var greeting = $("guestGreeting");
     if (greeting) {
-      greeting.textContent = "Thư mời dành riêng cho " + name;
+      var chao = document.createElement("span");
+      chao.textContent = L.chao;
+      var ten = document.createElement("strong");
+      ten.textContent = full;
+      greeting.replaceChildren(chao, ten);
+      if (welcome) welcome.before(greeting);        // lời chào đứng trước lời mời
       greeting.hidden = false;
     }
 

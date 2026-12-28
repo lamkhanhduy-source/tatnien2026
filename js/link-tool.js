@@ -196,7 +196,7 @@
     function done(msg) { sending = false; render(); out.textContent = msg; }
     (function one() {
       if (i >= list.length) return done("Xong: đã gửi " + ok + "/" + list.length + " thư.");
-      var g = list[i++], id = idOf(g), link = E.linkFor(base, g.name);
+      var g = list[i++], id = idOf(g), link = E.linkFor(base, g.name, xungOf(g));
       out.textContent = "Đang gửi " + i + "/" + list.length + ": " + g.email;
       fetch(url, { method: "POST", body: JSON.stringify({
         key: key, to: g.email, subject: E.subject(),
@@ -241,7 +241,7 @@
 
   /** Tạo thẻ cho một khách. */
   function buildGuest(guest, index, base) {
-    var link = E.linkFor(base, guest.name);
+    var link = E.linkFor(base, guest.name, xungOf(guest));
 
     var li = document.createElement("li");
     li.className = "t-guest";
@@ -379,7 +379,7 @@
   function downloadCsv() {
     var base = E.normalizeBase($("baseUrl").value);
     var rows = [["Tên", "Email", "Link"]].concat(guests.map(function (g) {
-      return [g.name, g.email, E.linkFor(base, g.name)];
+      return [g.name, g.email, E.linkFor(base, g.name, xungOf(g))];
     }));
     var csv = rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
 

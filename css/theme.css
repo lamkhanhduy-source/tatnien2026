@@ -511,3 +511,13 @@ body {
 .dress-colors i{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,215,120,.8);box-shadow:0 0 12px rgba(255,190,80,.35)}
 .dress-colors b{font-size:15px}
 .dress-colors small{font-size:12px;opacity:.8}
+
+/* ---- Tên khách mời: chữ thư pháp vàng gold ---- */
+#page .hero > .guest-greeting{display:flex;flex-direction:column;gap:2px;width:100%;margin:6px 0;padding:14px 18px;
+  text-align:center;font-style:normal;border:1px solid rgba(255,205,90,.6);border-radius:18px;
+  background:rgba(40,3,10,.65);box-shadow:0 0 22px rgba(255,190,60,.25)}
+.guest-greeting span{font-size:15px;letter-spacing:.08em;color:#fff0c2}
+.guest-greeting strong{font-family:"Dancing Script",cursive;font-size:clamp(32px,9vw,50px);font-weight:700;line-height:1.4;
+  color:#ffd35a;background:linear-gradient(180deg,#fff1b8,#ffcf4a 50%,#d99a1e);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.letter .letter-to{font-family:"Dancing Script",cursive;font-style:normal;font-size:21px;line-height:1.4;color:#9a6a06}
