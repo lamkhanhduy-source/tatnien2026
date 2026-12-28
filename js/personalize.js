@@ -75,6 +75,12 @@
       var ten = document.createElement("strong");
       ten.textContent = full;
       greeting.replaceChildren(chao, ten);
+      var cv = (new URLSearchParams(window.location.search).get("cv") || "").replace(/\s+/g, " ").trim().slice(0, 80);
+      if (cv) {
+        var chucVu = document.createElement("em");
+        chucVu.textContent = cv;                    // dòng chức vụ dưới tên
+        greeting.append(chucVu);
+      }
       if (welcome) welcome.before(greeting);        // lời chào đứng trước lời mời
       greeting.hidden = false;
     }

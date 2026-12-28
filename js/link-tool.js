@@ -33,6 +33,9 @@
   function keyOf(g) { return (g.email || g.name).toLowerCase(); }
   function xungOf(g) { var v = xungChon[keyOf(g)]; return v === undefined ? g.xung : v; }
 
+  var cvSua = {};                          // chức vụ đã sửa tay trên thẻ
+  function cvOf(g) { var v = cvSua[keyOf(g)]; return v === undefined ? g.cv : v; }
+
   /**
    * Tách ô văn bản thành danh sách khách.
    * Mỗi dòng là một người. Các phần trong dòng ngăn cách bằng dấu phẩy, chấm phẩy,
@@ -58,8 +61,9 @@
         var x = XUNG_TU_CHU[nameParts[k].normalize("NFC").toLowerCase()];
         if (x) { xung = x; nameParts.splice(k, 1); break; }
       }
-      var name = nameParts.join(" ").replace(/\s+/g, " ").slice(0, 60);  // cùng giới hạn 60 ký tự với ô họ tên
-      if (name || email) out.push({ name: name, email: email, xung: xung });
+      var cv = nameParts.slice(1).join(", ").slice(0, 80);   // cột chức vụ
+      var name = (nameParts[0] || "").replace(/\s+/g, " ").slice(0, 60);  // cùng giới hạn 60 ký tự với ô họ tên
+      if (name || email) out.push({ name: name, email: email, xung: xung, cv: cv });
     });
     return out;
   }
@@ -196,11 +200,11 @@
     function done(msg) { sending = false; render(); out.textContent = msg; }
     (function one() {
       if (i >= list.length) return done("Xong: đã gửi " + ok + "/" + list.length + " thư.");
-      var g = list[i++], id = idOf(g), link = E.linkFor(base, g.name, xungOf(g));
+      var g = list[i++], id = idOf(g), link = E.linkFor(base, g.name, xungOf(g), cvOf(g));
       out.textContent = "Đang gửi " + i + "/" + list.length + ": " + g.email;
       fetch(url, { method: "POST", body: JSON.stringify({
         key: key, to: g.email, subject: E.subject(),
-        text: E.text(g.name, link, xungOf(g)), html: E.html(g.name, link, base, xungOf(g))
+        text: E.text(g.name, link, xungOf(g), cvOf(g)), html: E.html(g.name, link, base, xungOf(g), cvOf(g))
       }) }).then(function (r) { return r.json(); }).then(function (r) {
         if (r.ok) {
           ok++; sent[id] = true; picked[id] = false; status[id] = "";
@@ -223,7 +227,7 @@
 
   /** Địa chỉ mailto: người nhận, tiêu đề và nội dung đã mã hóa cho URL. */
   function mailtoFor(guest, link) {
-    var body = E.text(guest.name, link, xungOf(guest));
+    var body = E.text(guest.name, link, xungOf(guest), cvOf(guest));
     return "mailto:" + encodeURIComponent(guest.email) +
       "?subject=" + encodeURIComponent(E.subject()) +
       "&body=" + encodeURIComponent(body).replace(/%0A/g, "%0D%0A");   // xuống dòng kiểu Windows cho ứng dụng mail
@@ -241,7 +245,7 @@
 
   /** Tạo thẻ cho một khách. */
   function buildGuest(guest, index, base) {
-    var link = E.linkFor(base, guest.name, xungOf(guest));
+    var link = E.linkFor(base, guest.name, xungOf(guest), cvOf(guest));
 
     var li = document.createElement("li");
     li.className = "t-guest";
@@ -286,6 +290,17 @@
     sel.addEventListener("change", function () { xungChon[keyOf(guest)] = sel.value; render(); });
     li.append(sel);
 
+    var cvo = document.createElement("input");
+    cvo.type = "text";
+    cvo.className = "t-input t-cv";
+    cvo.maxLength = 80;
+    cvo.placeholder = "Chức vụ (không bắt buộc)";
+    cvo.setAttribute("aria-label", "Chức vụ của " + (guest.name || "khách"));
+    cvo.value = cvOf(guest);
+    cvo.disabled = sending;
+    cvo.addEventListener("change", function () { cvSua[keyOf(guest)] = cvo.value.trim(); render(); });
+    li.append(cvo);
+
     // Ô link riêng (chỉ đọc; bấm vào là bôi đen toàn bộ để chép tay được)
     var input = document.createElement("input");
     input.type = "text";
@@ -322,7 +337,7 @@
 
     var copyHtmlBtn = button("Sao chép thư HTML", function () {
       if (!link) return;
-      copyHtml(E.html(guest.name, link, base, xungOf(guest)), E.text(guest.name, link, xungOf(guest))).then(function (kind) {
+      copyHtml(E.html(guest.name, link, base, xungOf(guest), cvOf(guest)), E.text(guest.name, link, xungOf(guest), cvOf(guest))).then(function (kind) {
         flash(copyHtmlBtn, kind === "rich" ? "Đã chép thư" : kind === "source" ? "Đã chép mã HTML" : "Không chép được");
       });
     });
@@ -336,7 +351,7 @@
       var frame = document.createElement("iframe");
       frame.setAttribute("sandbox", "");
       frame.title = "Xem trước thư gửi " + (guest.name || "khách");
-      frame.srcdoc = E.html(guest.name, link, base, xungOf(guest));
+      frame.srcdoc = E.html(guest.name, link, base, xungOf(guest), cvOf(guest));
       box.append(frame);
       li.append(box);
     }
@@ -379,7 +394,7 @@
   function downloadCsv() {
     var base = E.normalizeBase($("baseUrl").value);
     var rows = [["Tên", "Email", "Link"]].concat(guests.map(function (g) {
-      return [g.name, g.email, E.linkFor(base, g.name, xungOf(g))];
+      return [g.name, g.email, E.linkFor(base, g.name, xungOf(g), cvOf(g))];
     }));
     var csv = rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
 

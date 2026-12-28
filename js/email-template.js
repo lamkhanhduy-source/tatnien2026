@@ -37,11 +37,11 @@
   }
 
   /** Link riêng của khách: <địa chỉ>?ten=<tên mã hóa>. Không có tên thì chỉ là địa chỉ gốc. */
-  function linkFor(base, name, xung) {
+  function linkFor(base, name, xung, cv) {
     var b = normalizeBase(base);
     if (!b) return "";
     name = String(name || "").trim();
-    return name ? b + "?ten=" + encodeURIComponent(name) + (xung ? "&xh=" + xung : "") : b;
+    return name ? b + "?ten=" + encodeURIComponent(name) + (xung ? "&xh=" + xung : "") + (cv ? "&cv=" + encodeURIComponent(cv) : "") : b;
   }
 
   /** Các chuỗi ngày giờ dùng chung cho cả bản chữ và bản HTML. */
@@ -79,10 +79,10 @@
   function who(name, L) { return name ? (L.goi ? L.goi + " " : "") + name : L.mac; }
 
   /** Nội dung dạng chữ thuần (dùng làm nội dung thư khi bấm "Soạn thư"). */
-  function text(name, link, xung) {
+  function text(name, link, xung, cv) {
     var L = loi(xung);
     var ev = eventStrings();
-    var hello = L.chao + " " + who(name, L) + ",";
+    var hello = L.chao + " " + who(name, L) + (name && cv ? " - " + cv : "") + ",";
     var sign = (C.brand && C.brand.name) || C.groupName;
     var lines = [
       hello,
@@ -106,7 +106,7 @@
    * base dùng để tạo địa chỉ tuyệt đối cho logo (ảnh trong email phải có địa chỉ
    * đầy đủ trên mạng). Nếu base không phải http/https thì bỏ logo.
    */
-  function html(name, link, base, xung) {
+  function html(name, link, base, xung, cv) {
     var L = loi(xung);
     var ev = eventStrings();
     var brand = C.brand || {};
@@ -118,7 +118,7 @@
       try { logoUrl = new URL(brand.logo, b).href; } catch (e) { logoUrl = ""; }
     }
 
-    var hello = L.chao + "<br><span style=\"display:inline-block;margin-top:6px;font-family:'Dancing Script',Georgia,'Times New Roman',serif;font-size:28px;line-height:1.35;font-weight:bold;color:#ffd35a;\">" + esc(who(name, L)) + "</span>";
+    var hello = L.chao + "<br><span style=\"display:inline-block;margin-top:6px;font-family:'Dancing Script',Georgia,'Times New Roman',serif;font-size:28px;line-height:1.35;font-weight:bold;color:#ffd35a;\">" + esc(who(name, L)) + "</span>" + (name && cv ? "<br><span style=\"font-size:15px;color:#fff0c2;\">" + esc(cv) + "</span>" : "");
     var sign = esc(brand.name || C.groupName);
 
     // Một dòng thông tin: nhãn vàng bên trái, giá trị bên phải
