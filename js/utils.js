@@ -63,7 +63,7 @@
 /* Một ô nhiều ảnh: src là chuỗi (1 ảnh) hoặc mảng (nhiều ảnh tự chuyển).
    Ở thư mời, khung tự co dãn mượt theo tỉ lệ ảnh. Ảnh sai tên được bỏ qua. */
 TetApp.utils.photos = function (box, src, alt) {
-  var DELAY = 3000;   // đổi ảnh sau mỗi 5 giây
+  var DELAY = 3000;   // đổi ảnh sau mỗi 3 giây
   var imgs = [], cur = null, visible = true, busy = false, z = 0;
   box.style.background = "linear-gradient(155deg,#7a1627,#42060f)";
 
