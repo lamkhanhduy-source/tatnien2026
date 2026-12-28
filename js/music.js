@@ -130,7 +130,7 @@
   }
 
   /* ---------- NHẠC TỪ FILE MP3 ---------- */
-  var FILE = "music/nhac-tet.m4a";   // đổi đường dẫn ở đây nếu đặt tên khác
+  var FILE = window.TET_MUSIC_FILE || "music/nhac-tet.m4a";   // đổi đường dẫn ở đây nếu đặt tên khác
   var audio = new Audio(FILE);
   audio.loop = true;                 // lặp lại
   audio.volume = 0.7;                // âm lượng 0..1 (iPhone dùng âm lượng máy)

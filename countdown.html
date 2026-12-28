@@ -30,12 +30,20 @@
   <link rel="stylesheet" href="css/base.css">
   <!-- countdown.css: bố cục riêng của trang này -->
   <link rel="stylesheet" href="css/countdown.css">
+  <link rel="stylesheet" href="css/player.css">
   <link rel="stylesheet" href="css/theme.css">
 </head>
 <body class="cd-page">
 
   <!-- Hạt vàng lấp lánh bay lên ở nền (js/sparkle.js vẽ vào đây) -->
   <canvas id="sparkle" aria-hidden="true"></canvas>
+
+  <!-- Nút bật/tắt nhạc -->
+  <button class="music" id="music" type="button" aria-label="Bật nhạc nền" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+    <!-- 4 thanh nhảy theo nhịp, chỉ hiện khi nhạc đang phát -->
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  </button>
 
   <main class="cd-stage">
 
@@ -87,5 +95,8 @@
   <script src="js/fullscreen.js"></script>
   <script src="js/countdown-page.js"></script>
   <script src="js/effects.js"></script>
+  <script>window.TET_MUSIC_FILE = "music/nhac-countdown.mp3";   // bài riêng của trang đếm ngược</script>
+  <script src="js/music.js"></script>
+  <script src="js/countdown-music.js"></script>
 </body>
 </html>
