@@ -16,7 +16,7 @@ TetApp.CONFIG = {
   // Ngày giờ diễn ra tiệc, theo chuẩn ISO 8601.
   // "+07:00" = giờ Việt Nam. Đồng hồ đếm ngược dựa vào đúng mốc này,
   // nên khách ở múi giờ nào cũng thấy đếm đúng.
-  eventISO: "2027-01-16T16:00:00+07:00",
+  eventISO: "2027-01-16T15:30:00+07:00",
 
   // Giờ bắt đầu đón khách (chỉ để hiển thị).
   doorsOpen: "15:30",

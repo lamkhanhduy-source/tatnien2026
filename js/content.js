@@ -18,9 +18,13 @@
     var fullDay = new Intl.DateTimeFormat("vi-VN", { day: "numeric", month: "long", year: "numeric", timeZone: u.TZ });
     var clock   = new Intl.DateTimeFormat("vi-VN", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: u.TZ });
 
+    var p = {};
+    new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "numeric", year: "numeric", timeZone: u.TZ })
+      .formatToParts(when).forEach(function (x) { p[x.type] = x.value; });
+
     $("evDate").textContent    = weekday.format(when);   // "thứ bảy"
-    $("evDateSub").textContent = fullDay.format(when);   // "30 tháng 1, 2027"
-    $("evTime").textContent    = clock.format(when);     // "18:00"
+    $("evDateSub").textContent = ("0" + p.day).slice(-2) + " tháng " + ("0" + p.month).slice(-2) + " năm " + p.year;   // "30 tháng 1, 2027"
+    $("evTime").textContent    = clock.format(when).replace(":", " giờ ") + " phút";     // "18:00"
     $("evTimeSub").textContent = "Đón khách từ " + C.doorsOpen;
 
     $("evVenue").textContent   = C.venue;

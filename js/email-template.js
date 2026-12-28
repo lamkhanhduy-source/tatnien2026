@@ -50,13 +50,15 @@
   /** Các chuỗi ngày giờ dùng chung cho cả bản chữ và bản HTML. */
   function eventStrings() {
     var when = u.eventDate();
-    var day = new Intl.DateTimeFormat("vi-VN", {
-      weekday: "long", day: "numeric", month: "numeric", year: "numeric", timeZone: u.TZ
-    }).format(when);
+    var thu = new Intl.DateTimeFormat("vi-VN", { weekday: "long", timeZone: u.TZ }).format(when);
+    var p = {};
+    new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-digit", year: "numeric", timeZone: u.TZ })
+      .formatToParts(when).forEach(function (x) { p[x.type] = x.value; });
+    var day = thu + ", ngày " + p.day + " tháng " + p.month + " năm " + p.year;
     var time = new Intl.DateTimeFormat("vi-VN", {
       hour: "2-digit", minute: "2-digit", hour12: false, timeZone: u.TZ
     }).format(when);
-    return { day: cap(day), time: time, venue: C.venue + ", " + C.address };
+    return { day: cap(day), time: time.replace(":", " giờ ") + " phút", venue: C.venue + ", " + C.address };
   }
 
   /* ---------- LỜI THƯ THEO XƯNG HÔ: sửa câu chữ ở đây ---------- */
