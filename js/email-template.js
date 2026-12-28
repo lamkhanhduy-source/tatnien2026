@@ -69,7 +69,7 @@
            link: "Anh mở thư mời và xác nhận tham dự giúp em tại đây nhé:", ket: "Em rất mong được gặp và đón tiếp Anh." },
     chi: { chao: "Thân mời", goi: "Chị",  mac: "Chị",
            moi: "Em trân trọng mời Chị đến chung vui, cùng nâng ly và đón năm mới trong đêm tiệc cuối năm. Có Chị tham dự, buổi tiệc sẽ thêm trọn vẹn.",
-           link: "Chị mở thư mời và xác nhận tham dự giúp em tại đây nhé:", ket: "Em rất mong được gặp Chị." },
+           link: "Chị mở thư mời và xác nhận tham dự giúp em tại đây nhé:", ket: "Em rất mong được gặp và đón tiếp Chị." },
     ban: { chao: "Thân mời", goi: "Bạn",  mac: "Bạn",
            moi: "Tui mời Bạn tới chung vui đêm tiệc cuối năm, mình cùng quây quần, cụng ly và đón năm mới cho thiệt rộn ràng nha!",
            link: "Bạn mở thư mời và xác nhận giúp Tui ở đây nha:", ket: "Tui mong gặp Bạn lắm đó!" }
