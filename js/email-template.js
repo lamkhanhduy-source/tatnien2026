@@ -18,7 +18,7 @@
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
 
   /** Tiêu đề thư. */
-  function subject() { return "[CĐ Cần Thơ] - Thư mời Tiệc Tất Niên 2026"; }
+  function subject() { return "[CĐ CẦN THƠ] - THƯ MỜI TIỆC TẤT NIÊN CUỐI NĂM 2026 CỦA CĐ CẦN THƠ"; }
 
   /**
    * Chuẩn hóa địa chỉ gốc của thư mời:
@@ -59,14 +59,14 @@
   /* ---------- LỜI THƯ THEO XƯNG HÔ: sửa câu chữ ở đây ---------- */
   var LOI = {
     "":  { chao: "Thân mời", goi: "",     mac: "bạn",
-           moi: "Trân trọng kính mời bạn cùng quây quần, nâng ly và đón năm mới trong đêm tiệc cuối năm của chúng ta.",
+           moi: "Trân trọng kính mời bạn cùng quây quần, nâng ly và đón năm mới trong đêm tiệc cuối năm của chúng ta nhé!.",
            link: "Mở thư mời và xác nhận tham dự tại:", ket: "Rất mong được gặp bạn." },
     chu: { chao: "Kính gửi", goi: "Chú",  mac: "Chú",
-           moi: "Con trân trọng kính mời Chú đến chung vui, cùng quây quần và đón năm mới trong đêm tiệc cuối năm. Sự có mặt của Chú là niềm vinh hạnh của tụi con.",
-           link: "Chú mở thư mời và xác nhận tham dự giúp con tại đây ạ:", ket: "Con rất mong được đón tiếp Chú ạ." },
+           moi: "Con trân trọng kính mời Chú đến chung vui, cùng quây quần và đón năm mới trong đêm tiệc cuối năm. Sự có mặt của Chú là niềm vinh hạnh của chúng con.",
+           link: "Chú mở thư mời và xác nhận tham dự giúp chúng con tại đây ạ:", ket: "Con rất mong được đón tiếp Chú ạ." },
     anh: { chao: "Thân mời", goi: "Anh",  mac: "Anh",
            moi: "Em trân trọng mời Anh đến chung vui, cùng nâng ly và đón năm mới trong đêm tiệc cuối năm. Có Anh tham dự, buổi tiệc sẽ thêm trọn vẹn.",
-           link: "Anh mở thư mời và xác nhận tham dự giúp em tại đây nhé:", ket: "Em rất mong được gặp Anh." },
+           link: "Anh mở thư mời và xác nhận tham dự giúp em tại đây nhé:", ket: "Em rất mong được gặp và đón tiếp Anh." },
     chi: { chao: "Thân mời", goi: "Chị",  mac: "Chị",
            moi: "Em trân trọng mời Chị đến chung vui, cùng nâng ly và đón năm mới trong đêm tiệc cuối năm. Có Chị tham dự, buổi tiệc sẽ thêm trọn vẹn.",
            link: "Chị mở thư mời và xác nhận tham dự giúp em tại đây nhé:", ket: "Em rất mong được gặp Chị." },

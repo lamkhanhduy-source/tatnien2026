@@ -23,14 +23,14 @@
   /* Lời mời trên thiệp theo xưng hô (?xh=chu|anh|chi|ban). Sửa câu chữ ở đây. */
   var LOI = {
     chu: { goi: "Chú", chao: "Kính gửi",
-           moi: "Con trân trọng kính mời Chú đến chung vui, cùng quây quần và đón năm mới bên đại gia đình.",
+           moi: "Con trân trọng kính mời Chú đến chung vui, cùng quây quần và đón năm mới bên đại gia đình Thắp Sáng Niềm Tin Cần Thơ ạ.",
            ket: "Con rất mong được đón tiếp Chú ạ." },
     anh: { goi: "Anh", chao: "Thân mời",
-           moi: "Em trân trọng mời Anh đến chung vui, cùng nâng ly và đón năm mới bên đại gia đình.",
-           ket: "Em rất mong được gặp Anh." },
+           moi: "Em trân trọng mời Anh đến chung vui, cùng nâng ly và đón năm mới bên đại gia đình Thắp Sáng Niềm Tin Cần Thơ ạ.",
+           ket: "Em rất mong được gặp và đón tiếp Anh." },
     chi: { goi: "Chị", chao: "Thân mời",
-           moi: "Em trân trọng mời Chị đến chung vui, cùng nâng ly và đón năm mới bên đại gia đình.",
-           ket: "Em rất mong được gặp Chị." },
+           moi: "Em trân trọng mời Chị đến chung vui, cùng nâng ly và đón năm mới bên đại gia đình Thắp Sáng Niềm Tin Cần Thơ ạ.",
+           ket: "Em rất mong được gặp và đón tiếp Chị." },
     ban: { goi: "Bạn", chao: "Thân mời",
            moi: "Tui mời Bạn tới chung vui, mình cùng quây quần, cụng ly và đón năm mới cho thiệt rộn ràng nha!",
            ket: "Tui mong gặp Bạn lắm đó!" }
