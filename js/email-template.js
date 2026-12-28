@@ -18,7 +18,7 @@
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
 
   /** Tiêu đề thư. */
-  function subject() { return "Thư mời Tiệc Tất Niên 2026"; }
+  function subject() { return "[CĐ Cần Thơ] - Thư mời Tiệc Tất Niên 2026"; }
 
   /**
    * Chuẩn hóa địa chỉ gốc của thư mời:
