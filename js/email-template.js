@@ -44,6 +44,8 @@
     var b = normalizeBase(base);
     if (!b) return "";
     name = String(name || "").trim();
+    var ngan = typeof TetShort !== "undefined" && TetShort.link(b, name, xung, cv);
+    if (ngan) return ngan;
     return name ? b + "?ten=" + encodeURIComponent(name) + (xung ? "&xh=" + xung : "") + (cv ? "&cv=" + encodeURIComponent(cv) : "") : b;
   }
 
